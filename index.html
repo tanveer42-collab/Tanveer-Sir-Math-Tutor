@@ -3,2148 +3,762 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Tanveer Sir Math" />
-  <title>Tanveer Sir Math Tutor — Grade 1 to Algebra Pro</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0f172a" />
+  <title>Tanveer Sir Math Tutor — Ultimate Algebra Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --font-display: 'Fredoka', 'Trebuchet MS', 'Comic Sans MS', system-ui, sans-serif;
-      --font-body: 'Baloo 2', 'Segoe UI', Roboto, system-ui, sans-serif;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #334155;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #a78bfa;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
     }
-    * { -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: var(--font-body);
-      background: linear-gradient(135deg, #ecfeff 0%, #fef3c7 50%, #e0e7ff 100%);
+      font-family: 'Baloo 2', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+      color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      padding: 12px;
     }
-    h1, h2, h3, .font-display { font-family: var(--font-display); }
+    .container { max-width: 980px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: rgba(30, 41, 59, 0.92); border: 1px solid #334155;
+      border-radius: 18px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .brand-title { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--gold); }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      background: #0f172a; border: 1px solid #334155; border-radius: 999px;
+      padding: 4px 12px; font-size: 0.88rem; font-weight: 700;
+    }
+    .pill.gold { color: var(--gold); border-color: rgba(251,191,36,0.4); }
+    .pill.green { color: var(--green); border-color: rgba(34,197,94,0.4); }
+    .pill.purple { color: var(--purple); border-color: rgba(167,139,250,0.4); }
+    button {
+      font-family: inherit; cursor: pointer; border: none; border-radius: 12px;
+      font-weight: 700; transition: transform 0.12s ease;
+    }
+    button:active { transform: scale(0.96); }
+    .btn { padding: 8px 14px; font-size: 0.92rem; color: #0f172a; background: var(--accent); }
+    .btn.gold { background: var(--gold); color: #0f172a; }
+    .btn.green { background: var(--green); color: #052e16; }
+    .btn.dark { background: #334155; color: var(--text); border: 1px solid #475569; }
+    .btn.sm { padding: 6px 10px; font-size: 0.84rem; border-radius: 10px; }
 
-    /* Playful Chalkboard Styling */
-    .chalkboard {
-      background: radial-gradient(circle at top left, #1e4d3b, #143629 70%, #0d241b 100%);
-      border: 8px solid #92400e;
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55), 0 12px 26px rgba(146, 64, 14, 0.22);
-    }
-    .math-pop {
-      font-family: var(--font-display);
-      letter-spacing: 0.04em;
-      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.3);
-    }
+    .layout { display: grid; grid-template-columns: 280px 1fr; gap: 14px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
 
-    /* Studio-Lit Avatar Stage */
-    .studio-frame {
-      background: radial-gradient(circle at 30% 22%, #a7f3d0 0%, #fde68a 48%, #c7d2fe 100%);
-      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.24), inset 0 0 26px rgba(255,255,255,0.75);
-      position: relative;
-      overflow: hidden;
+    .card {
+      background: rgba(30, 41, 59, 0.95); border: 1px solid #334155;
+      border-radius: 20px; padding: 16px;
     }
-    .studio-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
-      pointer-events: none;
-      z-index: 25;
+    .avatar-box { text-align: center; margin-bottom: 14px; }
+    .avatar-ring {
+      width: 126px; height: 126px; margin: 0 auto 10px; border-radius: 50%;
+      padding: 4px; background: linear-gradient(135deg, var(--gold), var(--accent));
+      transition: box-shadow 0.25s ease;
     }
-    .bokeh-dot {
-      position: absolute;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.48);
-      filter: blur(8px);
-      pointer-events: none;
+    .avatar-ring.speaking {
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25), 0 0 24px rgba(251, 191, 36, 0.45);
+      animation: talkPulse 0.9s infinite ease-in-out;
     }
-
-    /* Expressive Speaking & Mood Animations */
-    .jaw-pulse {
-      transform-origin: 50% 66%;
-    }
-    .avatar-speaking-ring .jaw-pulse {
-      animation: jawTalk 0.24s ease-in-out infinite alternate;
-    }
-    @keyframes jawTalk {
-      0% { transform: scaleY(0.985) scaleX(1.0); }
-      100% { transform: scaleY(1.032) scaleX(1.015); }
-    }
-
-    /* Adjustable Lip-sync Overlay for anime.jpg / Custom Photos */
-    .custom-lip-overlay {
-      position: absolute;
-      left: 50%;
-      top: 66%;
-      width: 14%;
-      height: 12px;
-      transform: translate(-50%, -50%) scaleY(0.22);
-      border-radius: 999px;
-      background: radial-gradient(ellipse at center, #4c0519 0%, #9f1239 72%, #fb7185 100%);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 22;
-      transition: opacity 0.12s ease;
-    }
-    .custom-lip-overlay.active {
-      opacity: 0.86;
-      animation: lipTalkOverlay 0.19s ease-in-out infinite alternate;
-    }
-
-    @keyframes lipTalkOverlay {
-      0% { transform: translate(-50%, -50%) scaleY(0.28) scaleX(0.92); }
-      100% { transform: translate(-50%, -50%) scaleY(1.35) scaleX(1.08); }
-    }
-    @keyframes pulseRing {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.6), 0 16px 34px rgba(15, 118, 110, 0.25); }
-      50% { box-shadow: 0 0 0 16px rgba(13, 148, 136, 0), 0 18px 36px rgba(15, 118, 110, 0.3); }
-    }
-    @keyframes speakingBounce {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-5px) scale(1.02); }
-    }
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes waveBar {
-      0%, 100% { height: 5px; }
-      50% { height: 22px; }
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes celebrateBounce {
+    @keyframes talkPulse {
       0%, 100% { transform: scale(1); }
-      40% { transform: scale(1.04) rotate(-1.5deg); }
-      70% { transform: scale(1.04) rotate(1.5deg); }
+      50% { transform: scale(1.03); }
     }
-    @keyframes recPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.96); }
+    .avatar-ring img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      background: #0f172a; display: block;
+    }
+    .teacher-name { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--gold); }
+    .speech-bubble {
+      margin-top: 8px; background: #0f172a; border: 1px solid #334155;
+      border-radius: 14px; padding: 10px 12px; font-size: 0.92rem; line-height: 1.4;
+      color: #e2e8f0; text-align: left;
     }
 
-    .avatar-speaking-ring { animation: pulseRing 1.2s ease-in-out infinite, speakingBounce 0.65s ease-in-out infinite; }
-    .avatar-idle { animation: floatSoft 4s ease-in-out infinite; }
-    .avatar-celebrating { animation: celebrateBounce 0.65s ease-in-out infinite; }
-    .animate-pop { animation: popIn 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-    .rec-pulsing { animation: recPulse 0.9s ease-in-out infinite; }
-
-    .sound-wave span {
-      display: inline-block;
-      width: 3.5px;
-      height: 5px;
-      border-radius: 999px;
-      background: #0f766e;
-      margin: 0 1.5px;
+    .chapter-list { display: flex; flex-direction: column; gap: 6px; max-height: 450px; overflow-y: auto; padding-right: 4px; }
+    .ch-btn {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 12px;
+      background: #0f172a; color: var(--text); border: 1px solid #334155;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;
     }
-    .sound-wave.active span:nth-child(1) { animation: waveBar 0.55s infinite 0.0s; }
-    .sound-wave.active span:nth-child(2) { animation: waveBar 0.55s infinite 0.12s; }
-    .sound-wave.active span:nth-child(3) { animation: waveBar 0.55s infinite 0.24s; }
-    .sound-wave.active span:nth-child(4) { animation: waveBar 0.55s infinite 0.36s; }
+    .ch-btn.active { border-color: var(--gold); background: rgba(251,191,36,0.12); color: var(--gold); }
+    .ch-tier { font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; background: #334155; color: #e2e8f0; }
 
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 80;
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 12px; background: #0f172a; color: var(--muted);
+      border: 1px solid #334155; font-size: 0.92rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    .stage-title { font-family: 'Fredoka', sans-serif; font-size: 1.45rem; color: var(--gold); margin-bottom: 4px; }
+    .stage-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+
+    .video-box {
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 2px solid #334155; border-radius: 18px; padding: 20px; text-align: center;
+      min-height: 220px; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+    }
+    .video-visual { font-family: 'Fredoka', sans-serif; font-size: 1.9rem; color: #fff; }
+    .video-caption { font-size: 1.05rem; color: #e2e8f0; }
+    .progress-bar { height: 8px; background: #334155; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); width: 0%; transition: width 0.3s ease; }
+
+    .example-card {
+      background: #0f172a; border: 1px solid #334155; border-radius: 16px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .example-q { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: var(--accent); margin-bottom: 6px; }
+    .example-step { font-size: 0.95rem; color: #e2e8f0; padding-left: 10px; border-left: 3px solid var(--gold); margin: 4px 0; }
+
+    .quiz-q {
+      font-family: 'Fredoka', sans-serif; font-size: 1.9rem; color: #fff;
+      text-align: center; background: #0f172a; border: 2px solid #334155;
+      border-radius: 18px; padding: 20px; margin-bottom: 14px;
+    }
+    .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
+    .opt-btn {
+      font-family: 'Fredoka', sans-serif; font-size: 1.3rem; padding: 14px;
+      background: #0f172a; color: var(--text); border: 2px solid #475569; border-radius: 14px;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.correct { background: rgba(34,197,94,0.2); border-color: var(--green); color: #86efac; }
+    .opt-btn.wrong { background: rgba(239,68,68,0.2); border-color: var(--red); color: #fca5a5; }
+
+    .feedback {
+      border-radius: 14px; padding: 12px 14px; font-size: 0.98rem;
+      background: #0f172a; border: 1px solid #334155; margin-top: 8px;
+    }
+    .feedback.good { border-color: var(--green); color: #bbf7d0; }
+    .feedback.bad { border-color: var(--red); color: #fecaca; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.8);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #1e293b; border: 1px solid #475569; border-radius: 20px;
+      max-width: 540px; width: 100%; padding: 18px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal h3 { font-family: 'Fredoka', sans-serif; color: var(--gold); margin-bottom: 8px; }
+    .code-note {
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+      padding: 10px; font-family: monospace; font-size: 0.85rem; color: #93c5fd; margin: 8px 0;
     }
   </style>
 </head>
-<body class="text-slate-800 selection:bg-amber-200 flex flex-col">
-  <canvas id="confetti-canvas"></canvas>
-
-  <!-- FIRST-TAP AUDIO UNLOCK SCREEN -->
-  <div id="welcome-overlay" class="fixed inset-0 z-50 bg-gradient-to-br from-teal-700/95 via-emerald-600/95 to-indigo-700/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 text-center shadow-2xl animate-pop">
-      <div class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-teal-500 to-indigo-600 p-1 shadow-lg mb-4 overflow-hidden">
-        <img src="anime.jpg" alt="Tanveer Sir" class="w-full h-full object-cover rounded-[1.2rem]" onerror="handleFallbackImg(this)" />
-      </div>
-      <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Assalam-o-Alaikum! Main hoon Tanveer Sir</h1>
-      <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-        Grade 1 se <strong>Algebra Pro</strong> tak ka safar! Pehle <strong>Video Clip</strong>, phir <strong>2 Examples</strong>, aur uske baad mazedar <strong>Quiz</strong>.
-      </p>
-      <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs font-bold">
-        <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800">🎙️ Meri Voice Pack</span>
-        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ Verified Math</span>
-        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">📱 GitHub & Offline</span>
-      </div>
-      <button onclick="unlockAndStart()" class="mt-6 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white font-display font-bold text-xl shadow-lg active:scale-95 transition">
-        🚀 Chalo Shuru Karein!
-      </button>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-title">Tanveer Sir Math Tutor</div>
+      <div class="brand-sub">Grade 1 se Ultimate Algebra Pro (12 Chapters)</div>
+    </div>
+    <div class="stats">
+      <span class="pill gold">XP: <span id="xpVal">0</span></span>
+      <span class="pill green">Streak: <span id="streakVal">0</span></span>
+      <span class="pill purple" id="modeBadge">Normal</span>
+      <button class="btn sm dark" onclick="toggleVoice()" id="voiceBtn">🔊 Voice ON</button>
+      <button class="btn sm dark" onclick="openModal('guideModal')">ℹ️ Audio Guide</button>
+      <button class="btn sm gold" onclick="downloadSelf()">⬇️ Download index.html</button>
     </div>
   </div>
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-teal-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-teal-600 via-emerald-500 to-indigo-600 flex items-center justify-center text-white font-display font-bold text-base sm:text-lg shadow-md">
-          TS
+  <div class="layout">
+    <aside class="card">
+      <div class="avatar-box">
+        <div class="avatar-ring" id="avatarRing">
+          <img id="avatarImg" src="anime.jpg" alt="Tanveer Sir" onerror="handleAvatarError(this)" />
         </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="font-display font-bold text-base sm:text-xl text-slate-900 leading-tight">Tanveer Sir</h1>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span id="network-text">Offline Ready</span>
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-500 font-medium leading-none mt-0.5">Math Tutor • Grade 1 se Algebra Pro</p>
-        </div>
+        <div class="teacher-name">Tanveer Sir</div>
+        <div style="font-size:0.82rem; color:#94a3b8;">Aapke Maths Mentor</div>
+        <div class="speech-bubble" id="teacherMsg">Assalam-o-Alaikum! Pehle Concept Clip dekho, phir Examples, aur uske baad Quiz mein Pro bano!</div>
+      </div>
+      <div style="font-size:0.85rem; font-weight:700; color:#94a3b8; margin-bottom:6px;">CHAPTERS (1 → 12)</div>
+      <div class="chapter-list" id="chapterList"></div>
+    </aside>
+
+    <main class="card">
+      <div class="stage-title" id="chTitle">Chapter 1</div>
+      <div class="stage-sub" id="chDesc">Description</div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabVideo" onclick="switchTab('video')">1. Concept Clip</button>
+        <button class="tab-btn" id="tabExamples" onclick="switchTab('examples')">2. Worked Examples</button>
+        <button class="tab-btn" id="tabQuiz" onclick="switchTab('quiz')">3. Practice Quiz</button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <div class="flex items-center gap-1 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-display font-bold text-amber-900">
-          <span>⭐</span><span id="xp-display">0 XP</span>
+      <section id="panelVideo">
+        <div class="video-box">
+          <div style="font-size:0.85rem; color:var(--accent); font-weight:700;" id="vidSlideNum">Scene 1 / 3</div>
+          <div class="video-visual" id="vidVisual">...</div>
+          <div class="video-caption" id="vidCaption">...</div>
+          <div class="progress-bar"><div class="progress-fill" id="vidProgress"></div></div>
         </div>
-        <div class="flex items-center gap-1 bg-rose-100 border border-rose-300 px-2.5 py-1 rounded-xl text-xs sm:text-sm font-display font-bold text-rose-800" title="Streak">
-          <span>🔥</span><span id="streak-display">0</span>
-        </div>
-        <button onclick="openModal('voice-studio-modal')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95 flex items-center gap-1.5">
-          <span>🎙️ Meri Voice</span>
-          <span id="voice-count-badge" class="bg-white/25 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
-        </button>
-        <button id="voice-test-btn" onclick="toggleMute()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
-          🔊 ON
-        </button>
-        <button onclick="openModal('roadmap-modal')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
-          🗺️ <span class="hidden sm:inline">Chapters</span>
-        </button>
-        <button onclick="downloadAppHTML()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition shadow-sm flex items-center gap-1">
-          <span>⬇️</span><span class="hidden md:inline">Download index.html</span>
-        </button>
-        <button onclick="openModal('android-modal')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm flex items-center gap-1">
-          <span>📱</span><span class="hidden md:inline">Phone / GitHub</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN WORKSPACE -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 flex-1 w-full">
-    <!-- Chapter Progress & Step Tabs -->
-    <div class="bg-white/95 backdrop-blur rounded-2xl p-3 sm:p-4 mb-4 border border-teal-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div class="flex items-center gap-3 flex-1">
-        <div id="level-badge" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm whitespace-nowrap">
-          Ch 1 • Grade 1
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-            <span id="level-title" class="truncate">Counting & Number Fun</span>
-            <span id="level-progress-text">0 / 5</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-            <div id="level-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl w-full sm:w-auto justify-between sm:justify-start">
-        <button id="tab-video" onclick="switchMode('video')" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-teal-700 shadow-sm">
-          🎬 1. Video
-        </button>
-        <button id="tab-examples" onclick="switchMode('examples')" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
-          📖 2. Examples
-        </button>
-        <button id="tab-quiz" onclick="switchMode('quiz')" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
-          ✍️ 3. Quiz
-        </button>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- LEFT: TANVEER SIR AVATAR CARD (5 cols) -->
-      <section class="lg:col-span-5 bg-white/95 rounded-3xl p-4 sm:p-5 border-2 border-teal-200 shadow-lg flex flex-col items-center text-center relative overflow-hidden">
-        <div class="w-full flex items-center justify-between z-10 mb-3">
-          <span id="mood-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">
-            ✨ Ready to Teach
-          </span>
-          <div class="flex items-center gap-2">
-            <div id="sound-wave" class="sound-wave flex items-end h-5 px-1">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <button onclick="replayLastSpeech()" class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition active:scale-95">
-              🔊 Suno
-            </button>
-          </div>
-        </div>
-
-        <!-- Studio Portrait Frame: Automatically loads anime.jpg from repo -->
-        <div id="avatar-ring" class="studio-frame w-56 h-56 sm:w-64 sm:h-64 rounded-full border-4 border-white shadow-xl flex items-center justify-center avatar-idle">
-          <div class="bokeh-dot w-20 h-20 -top-4 -left-4"></div>
-          <div class="bokeh-dot w-16 h-16 top-10 -right-4"></div>
-          <div class="bokeh-dot w-24 h-24 -bottom-6 left-8"></div>
-
-          <div class="jaw-pulse w-full h-full flex items-center justify-center relative z-10">
-            <img id="avatar-img" src="anime.jpg" alt="Tanveer Sir" class="w-full h-full object-cover object-top" onerror="window.handleAvatarChainError && window.handleAvatarChainError(this)" />
-          </div>
-          <div id="custom-lip-overlay" class="custom-lip-overlay"></div>
-
-          <!-- Expressive SVG fallback only if anime.jpg / avatar.jpg / avatar.png all fail -->
-          <svg id="fallback-avatar-svg" viewBox="0 0 260 260" class="hidden w-full h-full z-10">
-            <defs>
-              <linearGradient id="tsSkin" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#f7cfb0" />
-                <stop offset="100%" stop-color="#cf8d60" />
-              </linearGradient>
-              <linearGradient id="tsShirt" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0f766e" />
-                <stop offset="100%" stop-color="#1e293b" />
-              </linearGradient>
-            </defs>
-            <circle cx="130" cy="130" r="130" fill="#e0f2fe" />
-            <path d="M35 260 C45 192, 88 180, 130 180 C172 180, 215 192, 225 260 Z" fill="url(#tsShirt)" />
-            <rect x="113" y="150" width="34" height="42" rx="12" fill="url(#tsSkin)" />
-            <ellipse cx="130" cy="106" rx="47" ry="55" fill="url(#tsSkin)" />
-            <path d="M82 94 C80 38, 180 38, 178 94 C168 68, 146 62, 130 64 C114 62, 92 68, 82 94 Z" fill="#1e293b" />
-            <circle cx="111" cy="107" r="6" fill="#0f172a" />
-            <circle cx="149" cy="107" r="6" fill="#0f172a" />
-            <circle cx="113" cy="105" r="2" fill="#ffffff" />
-            <circle cx="151" cy="105" r="2" fill="#ffffff" />
-            <path d="M98 92 Q111 85 124 92" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round" />
-            <path d="M136 92 Q149 85 162 92" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round" />
-            <path d="M111 133 Q130 148 149 133" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round" />
-          </svg>
-        </div>
-
-        <!-- Photo Upload & Lip-Sync Alignment Controls -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
-          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold transition active:scale-95">
-            📸 Change Photo
-            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
-          </label>
-          <button onclick="toggleLipControls()" class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold transition">
-            👄 Lip-Sync Adjust
-          </button>
-          <button id="reset-photo-btn" onclick="resetAvatarPhoto()" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">
-            ↺ anime.jpg
-          </button>
-        </div>
-
-        <div id="lip-sync-controls" class="hidden w-full mt-2.5 p-2.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 text-left text-[11px] font-bold text-indigo-900 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span>Lip Top (%)</span>
-            <input id="lip-top-slider" type="range" min="35" max="85" value="66" class="w-2/3 accent-teal-600" oninput="updateLipOverlayStyle()" />
-          </div>
-          <div class="flex items-center justify-between">
-            <span>Lip Width (%)</span>
-            <input id="lip-width-slider" type="range" min="8" max="28" value="14" class="w-2/3 accent-teal-600" oninput="updateLipOverlayStyle()" />
-          </div>
-        </div>
-
-        <!-- Live Dialogue Bubble -->
-        <div class="w-full mt-3 bg-gradient-to-br from-teal-50 to-amber-50 border-2 border-teal-300 rounded-2xl p-3.5 relative shadow-inner">
-          <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-teal-50 border-t-2 border-l-2 border-teal-300 rotate-45"></div>
-          <p id="tutor-dialogue" class="text-sm sm:text-base font-semibold text-slate-800 leading-snug">
-            "Assalam-o-Alaikum beta! Pehle Video Clip dekho, phir 2 easy examples samjho, uske baad quiz khelenge!"
-          </p>
-          <div id="voice-source-tag" class="mt-1.5 text-[10px] font-bold uppercase tracking-wider text-teal-700"></div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 w-full mt-3">
-          <button onclick="switchMode('video'); playConceptVideo();" class="py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95">
-            🎬 Video Clip
-          </button>
-          <button onclick="showStepHint(true)" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95">
-            💡 Hint Do
-          </button>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn" onclick="prevScene()">⬅️ Pichhla</button>
+          <button class="btn green" onclick="nextScene()">Agla Scene ➡️</button>
+          <button class="btn dark" onclick="speakChapterIntro()">🔊 Intro Suno</button>
+          <button class="btn gold" style="margin-left:auto;" onclick="switchTab('examples')">Examples Dekho ➡️</button>
         </div>
       </section>
 
-      <!-- RIGHT: CONCEPT-FIRST CLASSROOM STAGE (7 cols) -->
-      <section class="lg:col-span-7 flex flex-col gap-4">
-        <!-- STEP 1: ANIMATED VIDEO CONCEPT CLIP -->
-        <div id="view-video" class="bg-white rounded-3xl border-2 border-teal-200 shadow-lg overflow-hidden animate-pop">
-          <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded bg-teal-500 text-[10px] font-bold uppercase tracking-wider shrink-0">Video Clip</span>
-              <h2 id="video-title" class="font-display font-bold text-sm sm:text-base truncate">Ch 1: Counting & Number Fun</h2>
-            </div>
-            <span id="video-step-label" class="text-xs text-amber-300 font-mono shrink-0">Scene 1/3</span>
-          </div>
-
-          <div class="relative bg-slate-950">
-            <canvas id="concept-video-canvas" class="w-full block" style="aspect-ratio: 16 / 9;"></canvas>
-            <div class="absolute bottom-2 inset-x-3 bg-black/75 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl text-center border border-white/15">
-              <span id="video-caption">Press Play! Tanveer Sir concept samjhayenge.</span>
-            </div>
-          </div>
-
-          <div class="p-3 sm:p-4 bg-slate-50 border-t border-slate-200 space-y-3">
-            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div id="video-progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-amber-500 transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button id="video-play-btn" onclick="toggleVideoPlay()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-sm shadow-sm active:scale-95 transition">
-                  ▶ Play Clip
-                </button>
-                <button onclick="replayVideo()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm transition">
-                  ↺ Replay
-                </button>
-              </div>
-              <button onclick="switchMode('examples')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition">
-                Next: 2 Examples →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 2: 2 WORKED EXAMPLES -->
-        <div id="view-examples" class="hidden bg-white rounded-3xl border-2 border-indigo-200 shadow-lg p-4 sm:p-6 animate-pop">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 2 of 3 • Verified Examples</span>
-              <h2 id="examples-heading" class="font-display font-bold text-xl text-slate-900">2 Worked Examples</h2>
-            </div>
-            <button onclick="speakCurrentExamples()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
-              🔊 Dono Suno
-            </button>
-          </div>
-          <div id="examples-container" class="space-y-4"></div>
-          <div class="mt-5 flex flex-wrap justify-between gap-2 pt-3 border-t border-slate-100">
-            <button onclick="switchMode('video')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
-              ← Video Clip
-            </button>
-            <button onclick="switchMode('quiz')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display font-bold text-sm sm:text-base shadow-md active:scale-95 transition">
-              Ab Quiz Khelein! →
-            </button>
-          </div>
-        </div>
-
-        <!-- STEP 3: VERIFIED INTERACTIVE QUIZ -->
-        <div id="view-quiz" class="hidden flex-col gap-4 animate-pop">
-          <div class="chalkboard rounded-3xl p-4 sm:p-6 text-white relative min-h-[260px] flex flex-col justify-between">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-200 border-b border-emerald-700/60 pb-2">
-              <span id="topic-tag" class="font-semibold uppercase tracking-wide">📚 Grade 1</span>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold">✓ Verified Math</span>
-                <button onclick="replayQuestionAudio()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition active:scale-95">
-                  🔊 Suno
-                </button>
-                <span id="question-counter" class="bg-emerald-950/70 px-2.5 py-1 rounded-lg font-mono">Sawal #1</span>
-              </div>
-            </div>
-
-            <div id="visual-board" class="my-4 flex flex-wrap items-center justify-center gap-3 min-h-[76px]"></div>
-
-            <div class="text-center my-1">
-              <div id="question-prompt" class="text-base sm:text-lg text-amber-200 font-semibold mb-1.5"></div>
-              <div id="math-expression" class="math-pop font-bold text-4xl sm:text-6xl text-white"></div>
-            </div>
-
-            <div id="hint-box" class="hidden mt-3 bg-emerald-950/85 border border-amber-400/50 rounded-2xl p-3 text-amber-100 text-xs sm:text-sm animate-pop">
-              <div class="font-bold text-amber-300 mb-0.5">✨ Tanveer Sir's Hint & Step-by-Step Solver:</div>
-              <div id="hint-content" class="space-y-1"></div>
-            </div>
-          </div>
-
-          <div class="bg-white/95 rounded-3xl p-4 sm:p-5 border border-teal-200 shadow-md">
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-display font-bold text-slate-700 text-sm sm:text-base">Apna Jawab Chuno:</span>
-              <button id="input-mode-btn" onclick="toggleInputMode()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                ⌨️ Keypad Mode
-              </button>
-            </div>
-
-            <div id="mcq-container" class="grid grid-cols-2 gap-3"></div>
-
-            <div id="numpad-container" class="hidden">
-              <div class="flex gap-2 mb-3">
-                <input id="custom-answer-input" type="text" readonly placeholder="Number likho..." class="w-full text-center font-display font-bold text-2xl py-2.5 px-4 rounded-2xl border-2 border-indigo-300 bg-indigo-50/40 text-slate-900" />
-                <button onclick="submitCustomAnswer()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-base shadow-md active:scale-95">
-                  Check ✓
-                </button>
-              </div>
-              <div class="grid grid-cols-4 gap-2">
-                <button onclick="appendNum('1')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">1</button>
-                <button onclick="appendNum('2')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">2</button>
-                <button onclick="appendNum('3')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">3</button>
-                <button onclick="clearNum()" class="py-3 rounded-xl bg-rose-100 font-display font-bold text-sm text-rose-800">Clear</button>
-                <button onclick="appendNum('4')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">4</button>
-                <button onclick="appendNum('5')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">5</button>
-                <button onclick="appendNum('6')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">6</button>
-                <button onclick="appendNum('0')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">0</button>
-                <button onclick="appendNum('7')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">7</button>
-                <button onclick="appendNum('8')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">8</button>
-                <button onclick="appendNum('9')" class="py-3 rounded-xl bg-slate-100 font-display font-bold text-xl">9</button>
-                <button onclick="appendNum('-')" class="py-3 rounded-xl bg-amber-100 font-display font-bold text-xl text-amber-900">-</button>
-              </div>
-            </div>
-
-            <div id="feedback-banner" class="hidden mt-3 p-3 rounded-2xl font-display font-semibold text-center text-sm sm:text-base animate-pop"></div>
-          </div>
+      <section id="panelExamples" style="display:none;">
+        <div id="examplesContainer"></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="btn dark" onclick="switchTab('video')">⬅️ Concept Clip</button>
+          <button class="btn gold" style="margin-left:auto;" onclick="switchTab('quiz')">Quiz Shuru Karein ➡️</button>
         </div>
       </section>
-    </div>
-  </main>
 
-  <footer class="max-w-7xl mx-auto w-full px-4 py-4 text-center text-xs text-slate-500">
-    Made with ❤️ for <strong>Tanveer Sir Math Tutor</strong> • Works Online & Offline • GitHub Pages Ready (`index.html` + `anime.jpg`)
-  </footer>
-
-  <!-- MODAL: MY VOICE STUDIO (MediaRecorder + IndexedDB + Export/Import Voice Pack) -->
-  <div id="voice-studio-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-teal-200 overflow-hidden animate-pop">
-      <div class="p-4 sm:p-5 bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-600 text-white flex items-center justify-between">
-        <div>
-          <h2 class="font-display font-bold text-xl sm:text-2xl">🎙️ Tanveer Sir Voice Studio</h2>
-          <p class="text-xs sm:text-sm text-teal-50">Ek baar record/upload karein, Export Pack karein, aur har device par Import karein!</p>
+      <section id="panelQuiz" style="display:none;">
+        <div class="quiz-q" id="quizQuestion">...</div>
+        <div class="options" id="quizOptions"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn dark" onclick="showHint()">💡 Hint Do</button>
+          <button class="btn dark" onclick="speakCurrentQuestion()">🔊 Sawal Suno</button>
+          <button class="btn green" style="margin-left:auto; display:none;" id="nextQBtn" onclick="loadQuestion()">Agla Sawal ➡️</button>
         </div>
-        <button onclick="closeVoiceStudio()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 font-bold text-lg">✕</button>
-      </div>
-
-      <!-- Studio Toggles & Export/Import Buttons -->
-      <div class="px-4 sm:px-5 py-3 bg-teal-50/80 border-b border-teal-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <div class="flex items-center gap-3 flex-wrap">
-          <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-slate-800">
-            <input id="toggle-my-voice" type="checkbox" class="w-4 h-4 accent-teal-600" onchange="saveVoiceSettings()" />
-            Use My Voice First
-          </label>
-          <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-slate-600">
-            <input id="toggle-robot-fallback" type="checkbox" class="w-4 h-4 accent-indigo-600" onchange="saveVoiceSettings()" />
-            Robot Fallback (hi-IN)
-          </label>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="exportVoicePack()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition active:scale-95">
-            📤 Export Voice Pack
-          </button>
-          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
-            📥 Import Voice Pack
-            <input type="file" accept=".json,application/json" class="hidden" onchange="importVoicePack(event)" />
-          </label>
-          <span id="studio-status-count" class="px-2.5 py-1 rounded-full bg-white border border-teal-200 text-teal-800 font-bold">
-            0 / 12
-          </span>
-        </div>
-      </div>
-
-      <div id="mic-error-box" class="hidden mx-4 sm:mx-5 mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm">
-        <div class="font-bold">ℹ️ Voice Studio Status:</div>
-        <p id="mic-error-text" class="mt-0.5 leading-snug"></p>
-      </div>
-
-      <div id="voice-slots-container" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 flex-1"></div>
-
-      <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-        <span>💡 Export file name: <b>tanveer-sir-voice-pack.json</b></span>
-        <button onclick="closeVoiceStudio()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Done</button>
-      </div>
-    </div>
+        <div id="quizFeedback"></div>
+      </section>
+    </main>
   </div>
+</div>
 
-  <!-- MODAL: Chapters Roadmap -->
-  <div id="roadmap-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col shadow-2xl border-2 border-indigo-200 overflow-hidden animate-pop">
-      <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-600 to-teal-600 text-white flex items-center justify-between">
-        <div>
-          <h2 class="font-display font-bold text-xl">🗺️ Tanveer Sir: Grade 1 → Algebra Pro</h2>
-          <p class="text-xs text-indigo-100">Har chapter pehle Video Clip + 2 Examples ke saath khulega!</p>
-        </div>
-        <button onclick="closeModal('roadmap-modal')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 font-bold">✕</button>
-      </div>
-      <div id="roadmap-list" class="p-4 overflow-y-auto space-y-2.5"></div>
+<div class="modal-backdrop" id="guideModal">
+  <div class="modal">
+    <h3>Permanent Voice Setup (audio/ Folder)</h3>
+    <p style="font-size:0.92rem; color:#cbd5e1;">
+      Jab aap baad mein repo mein <b>audio/</b> folder banakar yeh files upload karenge, to app unhe automatically chalayega:
+    </p>
+    <div class="code-note">
+      audio/welcome.mp3<br>
+      audio/correct1.mp3<br>
+      audio/correct2.mp3<br>
+      audio/fasttrack.mp3<br>
+      audio/wrong.mp3<br>
+      audio/ch1.mp3 ... audio/ch12.mp3
     </div>
+    <button class="btn gold" onclick="closeModal('guideModal')">Samajh Gaya</button>
   </div>
+</div>
 
-  <!-- MODAL: Android Phone & GitHub Pages Setup -->
-  <div id="android-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-slate-300 overflow-hidden animate-pop">
-      <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
-        <div>
-          <h2 class="font-display font-bold text-lg sm:text-xl">📱 Phone & GitHub Pages Setup</h2>
-          <p class="text-xs text-slate-300">Apni repository mein `anime.jpg` ke saath `index.html` daalein</p>
-        </div>
-        <button onclick="closeModal('android-modal')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 font-bold">✕</button>
-      </div>
-
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm text-slate-700">
-        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="font-display font-bold text-teal-950">Step 1: Single File Download Karein</h3>
-            <p class="text-xs text-teal-800">Isme `anime.jpg` auto-load, Voice Pack Export/Import, aur Verified Math Engine ready hai.</p>
-          </div>
-          <button onclick="downloadAppHTML()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-sm">
-            ⬇️ Download index.html
-          </button>
-        </div>
-
-        <div class="border-2 border-emerald-300 bg-emerald-50/50 rounded-2xl p-4">
-          <h3 class="font-display font-bold text-base text-emerald-950 mb-1.5">✅ Step 2: GitHub Repository Mein Upload Karein</h3>
-          <ol class="list-decimal list-inside text-xs sm:text-sm space-y-1.5 text-slate-700">
-            <li>Apni GitHub repository ke <strong>&lt;&gt; Code</strong> tab mein jaayein (jahan aapki <code>anime.jpg</code> file dikh rahi hai).</li>
-            <li><strong>Add file → Upload files</strong> click karke downloaded <code>index.html</code> upload karein.</li>
-            <li>Neeche green <strong>Commit changes</strong> button dabayein.</li>
-            <li><strong>Settings → Pages</strong> mein Branch <strong>main</strong> select karke <strong>Save</strong> karein.</li>
-            <li>Milne wala <strong>https://...github.io/...</strong> link Android Chrome mein kholkar <strong>⋮ → Add to Home Screen</strong> kar lein!</li>
-          </ol>
-        </div>
-
-        <div class="border border-amber-300 bg-amber-50/50 rounded-2xl p-4">
-          <h3 class="font-display font-bold text-base text-amber-950 mb-1.5">🎙️ Step 3: Apni Voice Har Device Par Use Karein</h3>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong>🎙️ Meri Voice</strong> mein apni clips record/upload karein → <strong>Export Voice Pack</strong> se <code>tanveer-sir-voice-pack.json</code> download karein → kisi bhi phone/laptop par <strong>Import Voice Pack</strong> se ek second mein load kar lein!
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // =====================================================
-    // 1. AVATAR FALLBACK CHAIN (anime.jpg -> avatar.jpg -> avatar.png -> SVG)
-    // =====================================================
-    const AVATAR_CANDIDATES = ["anime.jpg", "avatar.jpg", "avatar.png"];
-    let avatarTryIdx = 0;
-
-    function handleFallbackImg(img) {
-      if (!img.dataset.fallbackTried) {
-        img.dataset.fallbackTried = "1";
-        img.src = "avatar.jpg";
-      } else if (img.dataset.fallbackTried === "1") {
-        img.dataset.fallbackTried = "2";
-        img.src = "avatar.png";
-      }
+<script>
+  const avatarFallbacks = ['anime.jpg', 'avatar.jpg', 'avatar.png'];
+  let avatarIdx = 0;
+  function handleAvatarError(img) {
+    avatarIdx++;
+    if (avatarIdx < avatarFallbacks.length) {
+      img.src = avatarFallbacks[avatarIdx];
+    } else {
+      img.onerror = null;
+      img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#1e293b"/><circle cx="60" cy="46" r="22" fill="#e2b49a"/><path d="M26 112c4-24 22-34 34-34s30 10 34 34" fill="#334155"/><circle cx="52" cy="44" r="3" fill="#0f172a"/><circle cx="68" cy="44" r="3" fill="#0f172a"/><path d="M52 55q8 6 16 0" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'
+      );
     }
+  }
 
-    function handleAvatarChainError(img) {
-      if (state.customAvatar) return;
-      avatarTryIdx++;
-      if (avatarTryIdx < AVATAR_CANDIDATES.length) {
-        img.src = AVATAR_CANDIDATES[avatarTryIdx];
-      } else {
-        img.classList.add("hidden");
-        document.getElementById("fallback-avatar-svg").classList.remove("hidden");
-      }
+  let voiceEnabled = true;
+  let xp = Number(localStorage.getItem('ts_xp') || 0);
+  let streak = Number(localStorage.getItem('ts_streak') || 0);
+  let currentChapter = 0;
+  let currentScene = 0;
+  let currentQ = null;
+  let answered = false;
+
+  const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
+
+  function makeNumericOptions(ans, spread = 4) {
+    const set = new Set([ans]);
+    while (set.size < 4) {
+      const cand = ans + rand(-spread, spread);
+      if (cand !== ans) set.add(cand);
     }
+    return shuffle([...set]);
+  }
 
-    // =====================================================
-    // 2. VERIFIED MATH ENGINE (7 CHAPTERS: GRADE 1 -> ALGEBRA PRO)
-    // =====================================================
-    function assertMath(actual, expected, label) {
-      const numActual = Number(actual);
-      const numExpected = Number(expected);
-      if (!Number.isFinite(numActual) || numActual !== numExpected) {
-        console.error(`[MathEngine Error] ${label}: expected ${numExpected}, got ${actual}`);
-        return numExpected;
-      }
-      return numActual;
+  function assertMath(actual, expected, label) {
+    if (actual !== expected) {
+      throw new Error(`Math mismatch (${label}): got ${actual}, expected ${expected}`);
     }
+  }
 
-    function verifyMathSpec(spec) {
-      const verifiedAnswer = assertMath(spec.answer, spec.expectedAnswer, spec.label || "question");
-      const verifiedSteps = (spec.steps || []).map(s => String(s));
-      return {
-        ...spec,
-        answer: verifiedAnswer,
-        steps: verifiedSteps
-      };
-    }
-
-    function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-    function buildExample(title, visual, steps) {
-      return { title, visual, steps };
-    }
-
-    function renderTenFrameHTML(totalCount, activeCount, activeEmoji = "🟡", removedCount = 0, removedEmoji = "❌") {
-      const cells = [];
-      for (let i = 0; i < totalCount; i++) {
-        if (i < activeCount) {
-          cells.push(`<span class="w-8 h-8 rounded-lg bg-emerald-950/70 border border-amber-300/50 flex items-center justify-center text-lg">${activeEmoji}</span>`);
-        } else if (i < activeCount + removedCount) {
-          cells.push(`<span class="w-8 h-8 rounded-lg bg-rose-950/60 border border-rose-400/40 flex items-center justify-center text-sm opacity-60">${removedEmoji}</span>`);
-        } else {
-          cells.push(`<span class="w-8 h-8 rounded-lg bg-emerald-900/35 border border-emerald-500/25 flex items-center justify-center text-xs text-emerald-300/40">·</span>`);
-        }
-      }
-      return `<div class="grid grid-cols-5 gap-1.5 bg-emerald-950/75 p-2.5 rounded-2xl border border-emerald-400/40">${cells.join("")}</div>`;
-    }
-
-    function renderArrayGridHTML(rows, cols, emoji = "⭐") {
-      const safeRows = assertMath(rows, rows, "arrayRows");
-      const safeCols = assertMath(cols, cols, "arrayCols");
-      const gridRows = Array.from({ length: safeRows }, () =>
-        `<div class="flex gap-1.5 justify-center">${Array.from({ length: safeCols }, () =>
-          `<span class="w-7 h-7 rounded-lg bg-emerald-950/75 border border-amber-300/40 flex items-center justify-center text-base">${emoji}</span>`
-        ).join("")}</div>`
-      ).join("");
-      return `<div class="bg-emerald-950/75 p-2.5 rounded-2xl border border-emerald-400/40 flex flex-col gap-1.5">${gridRows}</div>`;
-    }
-
-    function renderBalanceVisualHTML(leftLabel, rightLabel, noteText) {
-      return `
-        <div class="bg-emerald-950/80 border border-amber-300/40 rounded-2xl px-4 py-2.5 flex flex-col items-center gap-1.5">
-          <div class="flex items-center gap-3 font-display font-bold text-base sm:text-lg">
-            <span class="px-3 py-1 rounded-xl bg-sky-600/80 text-white border border-sky-300/40">${leftLabel}</span>
-            <span class="text-amber-300 text-xl">=</span>
-            <span class="px-3 py-1 rounded-xl bg-emerald-600/80 text-white border border-emerald-300/40">${rightLabel}</span>
-          </div>
-          <div class="text-[11px] sm:text-xs text-amber-200 font-semibold">${noteText}</div>
-        </div>`;
-    }
-
-    const CHAPTERS = [
-      {
-        id: 1,
-        voiceKey: "ch_1_intro",
-        grade: "Grade 1",
-        title: "Counting & Number Fun",
-        topic: "Counting",
-        videoTitle: "Ch 1: Counting & Number Fun",
-        scenes: [
-          {
-            caption: "Assalam-o-Alaikum beta! Chalo ginna seekhte hain: 1, 2, 3!",
-            draw: (ctx, w, h, t) => drawCountScene(ctx, w, h, t, 3)
-          },
-          {
-            caption: "Ab dekho 2 aur aaye: 4 aur 5! Total 5 chamakte stars!",
-            draw: (ctx, w, h, t) => drawCountScene(ctx, w, h, t, 5)
-          },
-          {
-            caption: "Shabash! Ginti karna bahot aasan hai. Chalo ab examples dekhte hain!",
-            draw: (ctx, w, h, t) => drawCountScene(ctx, w, h, t, 7)
-          }
-        ],
-        getExamples: () => {
-          const c1 = assertMath(4, 4, "ex1-count");
-          const c2 = assertMath(6, 6, "ex2-count");
-          return [
-            buildExample(`Example 1: Count ${c1} Stars`, "⭐".repeat(c1) + `  →  ${c1}`, [
-              `10-frame mein ${c1} chamakte stars gino: 1 se ${c1} tak`,
-              `Total stars = ${c1}!`
-            ]),
-            buildExample(`Example 2: Count ${c2} Balloons`, "🎈".repeat(c2) + `  →  ${c2}`, [
-              `Har balloon par ek number gino: 1, 2, 3, 4, 5, 6`,
-              `Total balloons = ${c2}!`
-            ])
-          ];
-        },
-        targetToAdvance: 5,
-        generateQuestion: () => {
-          const icons = ["⭐", "🎈", "🍎", "🚗", "🧁"];
-          const ic = icons[randInt(0, icons.length - 1)];
-          const count = randInt(2, 9);
-          const steps = [
-            `Step 1: Ek-ek ${ic} gino: ${Array.from({ length: count }, (_, i) => i + 1).join(", ")}`,
-            `Step 2: Aakhiri number hi total hai → ${count}`
-          ];
-          return verifyMathSpec({
-            label: "ch1-count",
-            expression: `Kitne ${ic} hain?`,
-            prompt: `10-Frame par sabhi ${ic} gino aur sahi number chuno:`,
-            spoken: `Board par dekho beta! Total kitne ${ic} hain? Gino aur batao.`,
-            hint: steps.join(" • "),
-            steps,
-            answer: count,
-            expectedAnswer: count,
-            visualHTML: renderTenFrameHTML(10, count, ic, 0)
-          });
-        }
-      },
-      {
-        id: 2,
-        voiceKey: "ch_2_intro",
-        grade: "Grade 1–2",
-        title: "Easy Addition (+)",
-        topic: "Addition (Jodna)",
-        videoTitle: "Ch 2: Easy Addition (+)",
-        scenes: [
-          {
-            caption: "Jodna matlab do groups ko ek saath milana. Dekho 2 laal seb hain.",
-            draw: (ctx, w, h, t) => drawAddScene(ctx, w, h, t, 1)
-          },
-          {
-            caption: "Ab 3 seb aur aa gaye! Sabko milakar gino: 1, 2, 3, 4, 5!",
-            draw: (ctx, w, h, t) => drawAddScene(ctx, w, h, t, 2)
-          },
-          {
-            caption: "Bilkul sahi! 2 + 3 = 5 hota hai!",
-            draw: (ctx, w, h, t) => drawAddScene(ctx, w, h, t, 3)
-          }
-        ],
-        getExamples: () => {
-          const a1 = 3, b1 = 2, r1 = assertMath(a1 + b1, a1 + b1, "ex1-add");
-          const a2 = 4, b2 = 3, r2 = assertMath(a2 + b2, a2 + b2, "ex2-add");
-          return [
-            buildExample(`Example 1: ${a1} + ${b1}`, `${"🍎".repeat(a1)} + ${"🍎".repeat(b1)} = ${r1}`, [
-              `Step 1: Pehle ${a1} seb lo, phir ${b1} seb aur milao`,
-              `Step 2: ${a1} + ${b1} = ${r1}!`
-            ]),
-            buildExample(`Example 2: ${a2} + ${b2}`, `${"⭐".repeat(a2)} + ${"⭐".repeat(b2)} = ${r2}`, [
-              `Step 1: ${a2} ke aage ${b2} kadam gino`,
-              `Step 2: Total jawab = ${r2}!`
-            ])
-          ];
-        },
-        targetToAdvance: 5,
-        generateQuestion: () => {
-          const a = randInt(1, 6);
-          const b = randInt(1, 6);
-          const sum = a + b;
-          const steps = [
-            `Step 1: Pehle ${a} lo, usme ${b} aur jodo`,
-            `Step 2: ${a} + ${b} = ${sum}`
-          ];
-          return verifyMathSpec({
-            label: "ch2-add",
-            expression: `${a} + ${b} = ?`,
-            prompt: `${a} aur ${b} ko jodo:`,
-            spoken: `Batao beta, ${a} plus ${b} kitne hote hain?`,
-            hint: steps.join(" • "),
-            steps,
-            answer: sum,
-            expectedAnswer: sum,
-            visualHTML: `
-              <div class="flex items-center gap-3 flex-wrap justify-center">
-                <div class="bg-emerald-900/75 px-3 py-2 rounded-2xl border border-emerald-400/40 text-2xl">${"🍎".repeat(a)}</div>
-                <span class="font-display font-bold text-3xl text-amber-300">+</span>
-                <div class="bg-emerald-900/75 px-3 py-2 rounded-2xl border border-emerald-400/40 text-2xl">${"🍎".repeat(b)}</div>
-              </div>`
-          });
-        }
-      },
-      {
-        id: 3,
-        voiceKey: "ch_3_intro",
-        grade: "Grade 2",
-        title: "Fun Subtraction (-)",
-        topic: "Subtraction (Ghatana)",
-        videoTitle: "Ch 3: Fun Subtraction (-)",
-        scenes: [
-          {
-            caption: "Dekho mere paas 7 santre hain. Ghatana matlab kuch kam karna!",
-            draw: (ctx, w, h, t) => drawSubScene(ctx, w, h, t, 1)
-          },
-          {
-            caption: "Isme se 2 santre humne kha liye... wo gayab ho gaye!",
-            draw: (ctx, w, h, t) => drawSubScene(ctx, w, h, t, 2)
-          },
-          {
-            caption: "Ab kitne bache? 1, 2, 3, 4, 5! Yani 7 minus 2 barabar 5!",
-            draw: (ctx, w, h, t) => drawSubScene(ctx, w, h, t, 3)
-          }
-        ],
-        getExamples: () => {
-          const a1 = 7, b1 = 2, r1 = assertMath(a1 - b1, a1 - b1, "ex1-sub");
-          const a2 = 9, b2 = 4, r2 = assertMath(a2 - b2, a2 - b2, "ex2-sub");
-          return [
-            buildExample(`Example 1: ${a1} - ${b1}`, `${a1} mein se ${b1} hatao = ${r1}`, [
-              `Step 1: ${a1} se ${b1} kadam peeche gino`,
-              `Step 2: ${a1} - ${b1} = ${r1}!`
-            ]),
-            buildExample(`Example 2: ${a2} - ${b2}`, `${a2} - ${b2} = ${r2}`, [
-              `Step 1: ${a2} mein se ${b2} kam karo`,
-              `Step 2: Bache = ${r2}!`
-            ])
-          ];
-        },
-        targetToAdvance: 5,
-        generateQuestion: () => {
-          const a = randInt(5, 10);
-          const b = randInt(1, a - 1);
-          const diff = a - b;
-          const steps = [
-            `Step 1: Shuru mein ${a} cheezein hain, ${b} hatao`,
-            `Step 2: ${a} - ${b} = ${diff}`
-          ];
-          return verifyMathSpec({
-            label: "ch3-sub",
-            expression: `${a} - ${b} = ?`,
-            prompt: `${a} santron mein se ${b} hata diye, kitne bache?`,
-            spoken: `Agar tumhare paas ${a} santre hain aur ${b} kam ho gaye, toh kitne bache?`,
-            hint: steps.join(" • "),
-            steps,
-            answer: diff,
-            expectedAnswer: diff,
-            visualHTML: renderTenFrameHTML(10, diff, "🍊", b, "✖️")
-          });
-        }
-      },
-      {
-        id: 4,
-        voiceKey: "ch_4_intro",
-        grade: "Grade 3",
-        title: "Multiply Magic (×)",
-        topic: "Multiplication",
-        videoTitle: "Ch 4: Multiply Magic (×)",
-        scenes: [
-          {
-            caption: "Multiplication matlab barabar groups ko jaldi-jaldi jodna!",
-            draw: (ctx, w, h, t) => drawMulScene(ctx, w, h, t, 1)
-          },
-          {
-            caption: "Dekho 3 boxes hain, aur har box mein 2 stars hain.",
-            draw: (ctx, w, h, t) => drawMulScene(ctx, w, h, t, 2)
-          },
-          {
-            caption: "2 + 2 + 2 = 6! Isi ko hum 3 guna 2 = 6 likhte hain!",
-            draw: (ctx, w, h, t) => drawMulScene(ctx, w, h, t, 3)
-          }
-        ],
-        getExamples: () => {
-          const r1 = assertMath(3 * 4, 3 * 4, "ex1-mul");
-          const r2 = assertMath(2 * 5, 2 * 5, "ex2-mul");
-          return [
-            buildExample("Example 1: 3 × 4", `3 rows × 4 stars = ${r1}`, [
-              "Step 1: 3 rows hain aur har row mein 4 stars",
-              `Step 2: 4 + 4 + 4 = ${r1}!`
-            ]),
-            buildExample("Example 2: 2 × 5", `2 rows × 5 stars = ${r2}`, [
-              "Step 1: 2 rows mein 5-5 stars",
-              `Step 2: 5 + 5 = ${r2}!`
-            ])
-          ];
-        },
-        targetToAdvance: 5,
-        generateQuestion: () => {
-          const g = randInt(2, 5);
-          const p = randInt(2, 5);
-          const prod = g * p;
-          const steps = [
-            `Step 1: ${g} rows aur har row mein ${p} stars`,
-            `Step 2: ${Array(g).fill(p).join(" + ")} = ${prod}`
-          ];
-          return verifyMathSpec({
-            label: "ch4-mul",
-            expression: `${g} × ${p} = ?`,
-            prompt: `${g} rows mein ${p}-${p} stars hain. Total kitne?`,
-            spoken: `${g} multiply ${p} kitna hota hai?`,
-            hint: steps.join(" • "),
-            steps,
-            answer: prod,
-            expectedAnswer: prod,
-            visualHTML: renderArrayGridHTML(g, p, "⭐")
-          });
-        }
-      },
-      {
-        id: 5,
-        voiceKey: "ch_5_intro",
-        grade: "Pre-Algebra",
-        title: "Mystery Box (□ + 3 = 8)",
-        topic: "Missing Number",
-        videoTitle: "Ch 5: Mystery Box Mein Kya Hai?",
-        scenes: [
-          {
-            caption: "Ab shuru hota hai Pre-Algebra! Dekho ek chamakta Mystery Box hai.",
-            draw: (ctx, w, h, t) => drawMysteryScene(ctx, w, h, t, 1)
-          },
-          {
-            caption: "Box plus 3 barabar 8! Matlab 3 mein kya jodein ki 8 ban jaye?",
-            draw: (ctx, w, h, t) => drawMysteryScene(ctx, w, h, t, 2)
-          },
-          {
-            caption: "Simple trick: 8 minus 3 = 5! Mystery Box mein 5 chhupa hai!",
-            draw: (ctx, w, h, t) => drawMysteryScene(ctx, w, h, t, 3)
-          }
-        ],
-        getExamples: () => {
-          const r1 = assertMath(8 - 3, 8 - 3, "ex1-box");
-          const r2 = assertMath(12 - 5, 12 - 5, "ex2-box");
-          return [
-            buildExample("Example 1: □ + 3 = 8", `□ = 8 - 3 = ${r1}`, [
-              "Step 1: Total 8 mein se 3 ghatao",
-              `Step 2: Check: ${r1} + 3 = 8!`
-            ]),
-            buildExample("Example 2: □ + 5 = 12", `□ = 12 - 5 = ${r2}`, [
-              "Step 1: Total 12 mein se 5 ghatao",
-              `Step 2: Check: ${r2} + 5 = 12!`
-            ])
-          ];
-        },
-        targetToAdvance: 5,
-        generateQuestion: () => {
-          const boxVal = randInt(2, 12);
-          const b = randInt(2, 9);
-          const total = boxVal + b;
-          const steps = [
-            `Step 1: □ + ${b} = ${total} hai, toh dono taraf se ${b} ghatao`,
-            `Step 2: □ = ${total} - ${b} = ${boxVal}`
-          ];
-          return verifyMathSpec({
-            label: "ch5-box",
-            expression: `□ + ${b} = ${total}`,
-            prompt: `Mystery Box (□) mein kaunsa number chhupa hai?`,
-            spoken: `Mystery box plus ${b} barabar ${total} hai. Batao box mein kya hai?`,
-            hint: steps.join(" • "),
-            steps,
-            answer: boxVal,
-            expectedAnswer: boxVal,
-            visualHTML: renderBalanceVisualHTML(`□ + ${b}`, `${total}`, `Ulta rule: □ = ${total} - ${b}`)
-          });
-        }
-      },
-      {
-        id: 6,
-        voiceKey: "ch_6_intro",
-        grade: "Algebra Basics",
-        title: "Variables (x + 5 = 12)",
-        topic: "Solving for x",
-        videoTitle: "Ch 6: Variables (x + 5 = 12)",
-        scenes: [
-          {
-            caption: "Ab Mystery Box ka naya naam hai 'x'! Jaise x + 5 = 12.",
-            draw: (ctx, w, h, t) => drawBalanceScene(ctx, w, h, t, 1, "x + 5", "12")
-          },
-          {
-            caption: "Dono taraf se 5 hatao: 12 - 5 = 7!",
-            draw: (ctx, w, h, t) => drawBalanceScene(ctx, w, h, t, 2, "x", "12 - 5")
-          },
-          {
-            caption: "Bahut badhiya! x = 7! Check karo: 7 + 5 = 12!",
-            draw: (ctx, w, h, t) => drawBalanceScene(ctx, w, h, t, 3, "x", "7")
-          }
-        ],
-        getExamples: () => {
-          const r1 = assertMath(12 - 5, 12 - 5, "ex1-var");
-          const r2 = assertMath(15 - 6, 15 - 6, "ex2-var");
-          return [
-            buildExample("Example 1: x + 5 = 12", `x = 12 - 5 = ${r1}`, [
-              "Step 1: +5 doosri taraf jaakar -5 banta hai",
-              `Step 2: x = ${r1}!`
-            ]),
-            buildExample("Example 2: x + 6 = 15", `x = 15 - 6 = ${r2}`, [
-              "Step 1: 15 mein se 6 ghatao",
-              `Step 2: x = ${r2}!`
-            ])
-          ];
-        },
-        targetToAdvance: 5,
-        generateQuestion: () => {
-          const xVal = randInt(2, 12);
-          const b = randInt(2, 10);
-          const total = xVal + b;
-          const steps = [
-            `Step 1: x + ${b} = ${total} mein se ${b} hatao`,
-            `Step 2: x = ${total} - ${b} = ${xVal}`
-          ];
-          return verifyMathSpec({
-            label: "ch6-var",
-            expression: `x + ${b} = ${total}`,
-            prompt: `Balance scale ko barabar rakhte hue 'x' ki value nikalo:`,
-            spoken: `x plus ${b} barabar ${total} hai. x ki value kya hogi?`,
-            hint: steps.join(" • "),
-            steps,
-            answer: xVal,
-            expectedAnswer: xVal,
-            visualHTML: renderBalanceVisualHTML(`x + ${b}`, `${total}`, `x = ${total} - ${b}`)
-          });
-        }
-      },
-      {
-        id: 7,
-        voiceKey: "ch_7_intro",
-        grade: "Algebra Pro",
-        title: "Linear Equations (2x + 3 = 11)",
-        topic: "Two-Step Equations",
-        videoTitle: "Ch 7: Linear Equations Pro!",
-        scenes: [
-          {
-            caption: "Mubarak ho! Tum Pro Algebra par aa gaye! Dekho 2x + 3 = 11.",
-            draw: (ctx, w, h, t) => drawBalanceScene(ctx, w, h, t, 1, "2x + 3", "11")
-          },
-          {
-            caption: "Step 1: Pehle +3 ko hatao! 11 - 3 = 8. Yani 2x = 8.",
-            draw: (ctx, w, h, t) => drawBalanceScene(ctx, w, h, t, 2, "2x", "8")
-          },
-          {
-            caption: "Step 2: 2 se divide karo! 8 ÷ 2 = 4. Shabash, x = 4!",
-            draw: (ctx, w, h, t) => drawBalanceScene(ctx, w, h, t, 3, "x", "4")
-          }
-        ],
-        getExamples: () => {
-          const r1 = assertMath((11 - 3) / 2, (11 - 3) / 2, "ex1-lin");
-          const r2 = assertMath((17 - 2) / 3, (17 - 2) / 3, "ex2-lin");
-          return [
-            buildExample("Example 1: 2x + 3 = 11", `2x = 8  →  x = ${r1}`, [
-              "Step 1: 11 - 3 = 8 (toh 2x = 8)",
-              `Step 2: 8 ÷ 2 = ${r1}!`
-            ]),
-            buildExample("Example 2: 3x + 2 = 17", `3x = 15  →  x = ${r2}`, [
-              "Step 1: 17 - 2 = 15 (toh 3x = 15)",
-              `Step 2: 15 ÷ 3 = ${r2}!`
-            ])
-          ];
-        },
-        targetToAdvance: 10,
-        generateQuestion: () => {
-          const a = randInt(2, 4);
-          const xVal = randInt(2, 8);
-          const b = randInt(1, 9);
-          const total = a * xVal + b;
-          const afterSub = total - b;
-          const steps = [
-            `Step 1: Dono taraf se ${b} ghatao → ${a}x = ${total} - ${b} = ${afterSub}`,
-            `Step 2: ${a} se divide karo → x = ${afterSub} ÷ ${a} = ${xVal}`
-          ];
-          return verifyMathSpec({
-            label: "ch7-lin",
-            expression: `${a}x + ${b} = ${total}`,
-            prompt: `Pro Challenge! 2 steps mein 'x' nikalo:`,
-            spoken: `Pro challenge! ${a} x plus ${b} barabar ${total} hai. Pehle ${b} ghatao, phir ${a} se divide karo!`,
-            hint: steps.join(" • "),
-            steps,
-            answer: xVal,
-            expectedAnswer: xVal,
-            visualHTML: renderBalanceVisualHTML(`${a}x + ${b}`, `${total}`, `Step 1: ${a}x = ${afterSub} • Step 2: ÷ ${a}`)
-          });
-        }
-      }
-    ];
-
-    function runMathSelfTest() {
-      const checks = [
-        assertMath(7 - 2, 5, "selftest 7-2"),
-        assertMath(3 * 4, 12, "selftest 3*4"),
-        assertMath((11 - 3) / 2, 4, "selftest (11-3)/2")
-      ];
-      CHAPTERS.forEach(ch => {
-        const q = ch.generateQuestion();
-        assertMath(q.answer, q.expectedAnswer, `chapter ${ch.id} sample`);
-      });
-      return checks.length === 3;
-    }
-
-    // =====================================================
-    // 3. VOICE STUDIO (INDEXEDDB + EXPORT/IMPORT JSON PACK)
-    // =====================================================
-    const VOICE_SLOTS = [
-      { key: "welcome", group: "Intro & Praise", label: "Welcome / Intro", script: "Assalam-o-Alaikum beta! Chalo aaj mazedar math seekhte hain!" },
-      { key: "correct_1", group: "Intro & Praise", label: "Sahi Jawab #1", script: "Shabash mere champion! Bilkul sahi jawab!" },
-      { key: "correct_2", group: "Intro & Praise", label: "Sahi Jawab #2", script: "Waah beta! Ekdum superstar ho tum!" },
-      { key: "fast_track", group: "Intro & Praise", label: "Fast-Track Bonus", script: "Shabash! Bahut jaldi solve kar diya, chalo agle level par!" },
-      { key: "wrong_1", group: "Intro & Praise", label: "Try Again", script: "Koi baat nahi beta! Hint dekho aur phir se try karo!" },
-      { key: "ch_1_intro", group: "Chapter Intros", label: "Ch 1: Counting", script: "Chalo ginna seekhte hain: ek, do, teen!" },
-      { key: "ch_2_intro", group: "Chapter Intros", label: "Ch 2: Addition", script: "Jodna matlab do groups ko ek saath milana!" },
-      { key: "ch_3_intro", group: "Chapter Intros", label: "Ch 3: Subtraction", script: "Ghatana matlab kuch cheezein kam karna!" },
-      { key: "ch_4_intro", group: "Chapter Intros", label: "Ch 4: Multiply Magic", script: "Multiplication matlab barabar groups ko jaldi jodna!" },
-      { key: "ch_5_intro", group: "Chapter Intros", label: "Ch 5: Mystery Box", script: "Chalo pata lagate hain Mystery Box mein kaunsa number chhupa hai!" },
-      { key: "ch_6_intro", group: "Chapter Intros", label: "Ch 6: Variables", script: "Mystery Box ka naya naam hai x! Chalo x nikalte hain!" },
-      { key: "ch_7_intro", group: "Chapter Intros", label: "Ch 7: Linear Equations", script: "Pehle plus hatao, phir divide karo! Tum ho Algebra Pro!" }
-    ];
-
-    const IDB_NAME = "TanveerSirVoiceDB";
-    const IDB_STORE = "voiceClips";
-    let voiceDB = null;
-    let voiceCache = {};
-    let activeAudioEl = null;
-    let mediaRecorder = null;
-    let recordingKey = null;
-    let recordingChunks = [];
-
-    function initVoiceDB() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) { resolve(); return; }
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE);
-          }
+  const CHAPTERS = [
+    {
+      id: 1, tier: 'Grade 1', title: '1. Counting & Visuals',
+      desc: 'Cheezein ginna aur number sense strong banana.',
+      scenes: [
+        { visual: '🍎 🍎 🍎 + 🍎 🍎 = 5', caption: 'Ginti hamesha ek-ek object ko point karke shuru karo.' },
+        { visual: '⭐ × 7 = 7', caption: 'Jitne stars dikhein, wahi us group ka number hota hai.' },
+        { visual: '1 → 2 → 3 → 4 → 5', caption: 'Har agla number pichhle se exactly 1 bada hota hai.' }
+      ],
+      examples: [
+        { q: 'Kitne aam hain? 🥭 🥭 🥭 🥭', steps: ['Ek-ek karke gino: 1, 2, 3, 4.', 'Total jawab = 4.'] },
+        { q: 'Kitne sitare hain? ⭐ ⭐ ⭐ ⭐ ⭐ ⭐', steps: ['Pehle 3 gino, phir 3 aur gino.', '3 + 3 = 6.'] }
+      ],
+      generateQuestion() {
+        const a = rand(2, 12);
+        return {
+          q: `Kitne emojis hain? ${'🍎 '.repeat(a).trim()}`,
+          answer: a, expectedAnswer: a, options: makeNumericOptions(a, 3),
+          hint: 'Ek-ek emoji ko dhyan se gino.',
+          explain: `Yahan total ${a} apples hain.`
         };
-        req.onsuccess = (e) => {
-          voiceDB = e.target.result;
-          loadAllVoiceClips().then(resolve);
+      }
+    },
+    {
+      id: 2, tier: 'Grade 1', title: '2. Easy Addition (+)',
+      desc: 'Do numbers ko jodna seekhein.',
+      scenes: [
+        { visual: '4 + 3 = 7', caption: 'Bade number ko mind mein rakho aur chhota number aage gino.' },
+        { visual: '6 + 5 = 11', caption: '6 ke baad 5 gino: 7, 8, 9, 10, 11.' },
+        { visual: 'a + b = b + a', caption: 'Order badalne se addition ka jawab nahi badalta.' }
+      ],
+      examples: [
+        { q: '5 + 4 = ?', steps: ['5 mind mein rakho.', '4 aage gino: 9.'] },
+        { q: '8 + 3 = ?', steps: ['8 + 2 = 10, + 1 = 11.'] }
+      ],
+      generateQuestion() {
+        const a = rand(3, 15), b = rand(2, 12), ans = a + b;
+        return {
+          q: `${a} + ${b} = ?`,
+          answer: ans, expectedAnswer: ans, options: makeNumericOptions(ans, 4),
+          hint: `${a} ke baad ${b} steps aage gino.`,
+          explain: `${a} + ${b} = ${ans}.`
         };
-        req.onerror = () => resolve();
-      });
-    }
-
-    function loadAllVoiceClips() {
-      return new Promise((resolve) => {
-        if (!voiceDB) { resolve(); return; }
-        const tx = voiceDB.transaction(IDB_STORE, "readonly");
-        const req = tx.objectStore(IDB_STORE).openCursor();
-        voiceCache = {};
-        req.onsuccess = (e) => {
-          const cursor = e.target.result;
-          if (cursor) {
-            voiceCache[cursor.key] = cursor.value;
-            cursor.continue();
-          } else {
-            updateVoiceCountUI();
-            resolve();
-          }
+      }
+    },
+    {
+      id: 3, tier: 'Grade 1-2', title: '3. Fun Subtraction (-)',
+      desc: 'Numbers ko ghatana bilkul sahi tareeqe se.',
+      scenes: [
+        { visual: '7 - 2 = 5', caption: '7 mein se 2 nikal do to 5 bachte hain.' },
+        { visual: '9 - 4 = 5', caption: '4 se 9 tak aage gino: 5 steps.' },
+        { visual: 'Check: ans + b = a', caption: 'Answer aur chhota number jodkar check karo.' }
+      ],
+      examples: [
+        { q: '7 - 2 = ?', steps: ['7 mein se 2 peeche gino: 5.'] },
+        { q: '12 - 5 = ?', steps: ['12 se 5 peeche: 7.'] }
+      ],
+      generateQuestion() {
+        const b = rand(2, 9), ans = rand(2, 12), a = ans + b;
+        return {
+          q: `${a} - ${b} = ?`,
+          answer: ans, expectedAnswer: ans, options: makeNumericOptions(ans, 3),
+          hint: `${b} mein kya jodein ki ${a} ban jaye?`,
+          explain: `${a} - ${b} = ${ans}.`
         };
-        req.onerror = () => resolve();
-      });
-    }
-
-    function saveVoiceClip(key, blob) {
-      return new Promise((resolve) => {
-        voiceCache[key] = blob;
-        updateVoiceCountUI();
-        if (!voiceDB) { resolve(); return; }
-        const tx = voiceDB.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).put(blob, key);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
-      });
-    }
-
-    function deleteVoiceClip(key) {
-      return new Promise((resolve) => {
-        delete voiceCache[key];
-        updateVoiceCountUI();
-        if (!voiceDB) { renderVoiceStudio(); resolve(); return; }
-        const tx = voiceDB.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).delete(key);
-        tx.oncomplete = () => { renderVoiceStudio(); resolve(); };
-        tx.onerror = () => { renderVoiceStudio(); resolve(); };
-      });
-    }
-
-    function updateVoiceCountUI() {
-      const count = Object.keys(voiceCache).length;
-      const badge = document.getElementById("voice-count-badge");
-      const status = document.getElementById("studio-status-count");
-      if (badge) badge.textContent = count;
-      if (status) status.textContent = `${count} / ${VOICE_SLOTS.length}`;
-    }
-
-    function blobToDataURL(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    async function exportVoicePack() {
-      const keys = Object.keys(voiceCache);
-      if (keys.length === 0) {
-        showMicError("Pehle kam se kam 1 voice clip record ya upload karein, phir Export Voice Pack dabayein!");
-        return;
       }
-      const pack = {
-        app: "Tanveer Sir Math Tutor",
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        clips: {}
-      };
-      for (const k of keys) {
-        pack.clips[k] = await blobToDataURL(voiceCache[k]);
-      }
-      const blob = new Blob([JSON.stringify(pack)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "tanveer-sir-voice-pack.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showMicError(`✅ Export complete! ${keys.length} clips saved in tanveer-sir-voice-pack.json.`);
-    }
-
-    async function importVoicePack(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const pack = JSON.parse(text);
-        if (!pack || !pack.clips) throw new Error("Invalid file");
-        const entries = Object.entries(pack.clips);
-        let imported = 0;
-        for (const [k, dataUrl] of entries) {
-          const res = await fetch(dataUrl);
-          const blob = await res.blob();
-          await saveVoiceClip(k, blob);
-          imported++;
-        }
-        renderVoiceStudio();
-        showMicError(`✅ Import complete! ${imported} clips loaded into this device.`);
-      } catch (e) {
-        showMicError("Invalid voice pack file. Kripya tanveer-sir-voice-pack.json select karein.");
-      }
-      ev.target.value = "";
-    }
-
-    function saveVoiceSettings() {
-      state.useMyVoice = document.getElementById("toggle-my-voice").checked;
-      state.allowRobotFallback = document.getElementById("toggle-robot-fallback").checked;
-      saveState();
-    }
-
-    function showMicError(msg) {
-      const box = document.getElementById("mic-error-box");
-      document.getElementById("mic-error-text").textContent = msg;
-      box.classList.remove("hidden");
-    }
-
-    function hideMicError() {
-      document.getElementById("mic-error-box").classList.add("hidden");
-    }
-
-    async function toggleRecordSlot(key) {
-      hideMicError();
-      if (recordingKey === key && mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-        return;
-      }
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-      }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showMicError("Is browser mein mic recording supported nahi hai. Phone ke Voice Recorder se audio record karke Upload button se daal dein!");
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recordingChunks = [];
-        recordingKey = key;
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) recordingChunks.push(e.data);
+    },
+    {
+      id: 4, tier: 'Grade 2-3', title: '4. Multiply Magic (×)',
+      desc: 'Repeated addition ko fast multiply banana.',
+      scenes: [
+        { visual: '3 × 4 = 12', caption: 'Multiply ka matlab ek hi number ko baar-baar jodna hai.' },
+        { visual: '5 × 6 = 30', caption: 'Tables yaad hone se algebra super fast ho jata hai.' },
+        { visual: '2 × 9 = 18', caption: '2 se multiply karna yaani double karna.' }
+      ],
+      examples: [
+        { q: '4 × 3 = ?', steps: ['3 + 3 + 3 + 3 = 12.'] },
+        { q: '6 × 5 = ?', steps: ['6 × 5 = 30.'] }
+      ],
+      generateQuestion() {
+        const a = rand(2, 9), b = rand(2, 9), ans = a * b;
+        return {
+          q: `${a} × ${b} = ?`,
+          answer: ans, expectedAnswer: ans, options: makeNumericOptions(ans, 6),
+          hint: `${b} ko ${a} baar jodo.`,
+          explain: `${a} × ${b} = ${ans}.`
         };
-        mediaRecorder.onstop = async () => {
-          const mime = mediaRecorder.mimeType || "audio/webm";
-          const blob = new Blob(recordingChunks, { type: mime });
-          stream.getTracks().forEach(t => t.stop());
-          const savedKey = recordingKey;
-          recordingKey = null;
-          await saveVoiceClip(savedKey, blob);
-          renderVoiceStudio();
+      }
+    },
+    {
+      id: 5, tier: 'Pre-Algebra', title: '5. Mystery Box (□)',
+      desc: 'Chhupa hua number dhoondhna — algebra ka pehla kadam.',
+      scenes: [
+        { visual: '□ + 4 = 10  →  □ = 6', caption: 'Box ke andar wahi number hai jo 4 ke saath 10 banaye.' },
+        { visual: '□ - 3 = 5  →  □ = 8', caption: 'Ulta socho: 5 + 3 = 8.' },
+        { visual: 'Balance Rule', caption: 'Plus ka ulta minus, minus ka ulta plus.' }
+      ],
+      examples: [
+        { q: '□ + 6 = 13', steps: ['13 - 6 = 7.'] },
+        { q: '□ - 4 = 9', steps: ['9 + 4 = 13.'] }
+      ],
+      generateQuestion() {
+        const x = rand(3, 15), b = rand(2, 9), sum = x + b;
+        return {
+          q: `□ + ${b} = ${sum}`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 4),
+          hint: `${sum} mein se ${b} ghatao.`,
+          explain: `□ = ${sum} - ${b} = ${x}.`
         };
-        mediaRecorder.start();
-        renderVoiceStudio();
-      } catch (err) {
-        recordingKey = null;
-        showMicError("Mic permission allow nahi hui. HTTPS link (GitHub Pages) par mic allow karein ya Upload button se .mp3/.wav/.m4a file select karein.");
-        renderVoiceStudio();
       }
-    }
-
-    function handleUploadAudio(key, ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      hideMicError();
-      saveVoiceClip(key, file).then(() => renderVoiceStudio());
-    }
-
-    function previewVoiceClip(key) {
-      const blob = voiceCache[key];
-      if (!blob) return;
-      stopAllAudio();
-      const url = URL.createObjectURL(blob);
-      const audio = new Audio(url);
-      activeAudioEl = audio;
-      setSpeakingVisuals(true);
-      audio.onended = () => { setSpeakingVisuals(false); URL.revokeObjectURL(url); };
-      audio.onerror = () => { setSpeakingVisuals(false); URL.revokeObjectURL(url); };
-      audio.play().catch(() => setSpeakingVisuals(false));
-    }
-
-    function renderVoiceStudio() {
-      const container = document.getElementById("voice-slots-container");
-      document.getElementById("toggle-my-voice").checked = state.useMyVoice;
-      document.getElementById("toggle-robot-fallback").checked = state.allowRobotFallback;
-      updateVoiceCountUI();
-
-      container.innerHTML = VOICE_SLOTS.map(slot => {
-        const hasClip = Boolean(voiceCache[slot.key]);
-        const isRec = recordingKey === slot.key;
-        return `
-          <div class="p-3 rounded-2xl border-2 ${hasClip ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${slot.group}</span>
-                <span class="font-display font-bold text-sm text-slate-900">${slot.label}</span>
-                ${hasClip ? '<span class="text-[10px] font-bold text-emerald-700">✅ Saved</span>' : ''}
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5 italic">"${slot.script}"</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
-              <button onclick="toggleRecordSlot('${slot.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition active:scale-95 ${isRec ? 'bg-red-600 rec-pulsing' : 'bg-teal-600 hover:bg-teal-700'}">
-                ${isRec ? '⏹ Stop' : '🎙️ Record'}
-              </button>
-              ${hasClip ? `
-                <button onclick="previewVoiceClip('${slot.key}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">▶ Play</button>
-                <button onclick="deleteVoiceClip('${slot.key}')" class="px-2 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">🗑️</button>
-              ` : ''}
-              <label class="cursor-pointer px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold">
-                📁 Upload
-                <input type="file" accept="audio/*" class="hidden" onchange="handleUploadAudio('${slot.key}', event)" />
-              </label>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function closeVoiceStudio() {
-      if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
-      closeModal("voice-studio-modal");
-    }
-
-    // =====================================================
-    // 4. STATE, CUSTOM PHOTO & LIP-SYNC
-    // =====================================================
-    const STORAGE_KEY = "tanveer_sir_math_v1";
-    let state = {
-      chapterId: 1,
-      levelProgress: 0,
-      xp: 0,
-      streak: 0,
-      fastStreak: 0,
-      totalSolved: 0,
-      isMuted: false,
-      useMyVoice: true,
-      allowRobotFallback: true,
-      inputMode: "mcq",
-      mode: "video",
-      customAvatar: null,
-      lipTop: 66,
-      lipWidth: 14,
-      currentQ: null,
-      qStartTime: Date.now()
-    };
-
-    function loadState() {
-      try {
-        const s = localStorage.getItem(STORAGE_KEY);
-        if (s) state = { ...state, ...JSON.parse(s) };
-      } catch (e) {}
-    }
-
-    function saveState() {
-      try {
-        const { currentQ, qStartTime, ...rest } = state;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
-      } catch (e) {}
-    }
-
-    function getChapter() {
-      return CHAPTERS.find(c => c.id === state.chapterId) || CHAPTERS[0];
-    }
-
-    function handleAvatarUpload(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        state.customAvatar = e.target.result;
-        applyCustomAvatar();
-        saveState();
-        tutorSpeak("Waah! Naya avatar bahut badhiya lag raha hai!", "celebrating", "correct_1");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyCustomAvatar() {
-      const img = document.getElementById("avatar-img");
-      const svg = document.getElementById("fallback-avatar-svg");
-      const resetBtn = document.getElementById("reset-photo-btn");
-      document.getElementById("lip-top-slider").value = state.lipTop;
-      document.getElementById("lip-width-slider").value = state.lipWidth;
-      updateLipOverlayStyle();
-
-      if (state.customAvatar) {
-        img.src = state.customAvatar;
-        img.classList.remove("hidden");
-        svg.classList.add("hidden");
-        resetBtn.classList.remove("hidden");
-      } else {
-        avatarTryIdx = 0;
-        img.src = "anime.jpg";
-        img.classList.remove("hidden");
-        svg.classList.add("hidden");
-        resetBtn.classList.add("hidden");
-      }
-    }
-
-    function toggleLipControls() {
-      document.getElementById("lip-sync-controls").classList.toggle("hidden");
-    }
-
-    function updateLipOverlayStyle() {
-      const top = document.getElementById("lip-top-slider").value;
-      const width = document.getElementById("lip-width-slider").value;
-      state.lipTop = Number(top);
-      state.lipWidth = Number(width);
-      const lip = document.getElementById("custom-lip-overlay");
-      lip.style.top = `${top}%`;
-      lip.style.width = `${width}%`;
-      saveState();
-    }
-
-    function resetAvatarPhoto() {
-      state.customAvatar = null;
-      applyCustomAvatar();
-      saveState();
-    }
-
-    // =====================================================
-    // 5. UNIFIED AUDIO ENGINE (MY VOICE FIRST -> hi-IN FALLBACK)
-    // =====================================================
-    let preferredVoice = null;
-    let lastSpoken = { text: "", voiceKey: null };
-
-    function selectBestVoice() {
-      if (!("speechSynthesis" in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      preferredVoice =
-        voices.find(v => /hi[-_]?IN/i.test(v.lang)) ||
-        voices.find(v => /en[-_]?IN/i.test(v.lang)) ||
-        voices[0];
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = selectBestVoice;
-      selectBestVoice();
-    }
-
-    function stopAllAudio() {
-      if (activeAudioEl) {
-        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (e) {}
-        activeAudioEl = null;
-      }
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-      setSpeakingVisuals(false);
-    }
-
-    function unlockAndStart() {
-      document.getElementById("welcome-overlay").classList.add("hidden");
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(" ");
-          u.volume = 0.01;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
-      }
-      selectBestVoice();
-      switchMode("video");
-      if (state.useMyVoice && voiceCache["welcome"]) {
-        tutorSpeak("Assalam-o-Alaikum beta! Chalo aaj mazedar math seekhte hain!", "speaking", "welcome", () => playConceptVideo());
-      } else {
-        playConceptVideo();
-      }
-    }
-
-    function setMood(mood) {
-      const ring = document.getElementById("avatar-ring");
-      const badge = document.getElementById("mood-badge");
-      ring.classList.remove("avatar-idle", "avatar-speaking-ring", "avatar-celebrating");
-
-      if (mood === "speaking") {
-        ring.classList.add("avatar-speaking-ring");
-        badge.textContent = "🗣️ Speaking...";
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold";
-      } else if (mood === "celebrating" || mood === "happy") {
-        ring.classList.add("avatar-celebrating");
-        badge.textContent = "🎉 Superstar!";
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold";
-      } else if (mood === "thinking") {
-        ring.classList.add("avatar-idle");
-        badge.textContent = "🤔 Try Again!";
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold";
-      } else {
-        ring.classList.add("avatar-idle");
-        badge.textContent = "✨ Ready to Teach";
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold";
-      }
-    }
-
-    function setSpeakingVisuals(active) {
-      const wave = document.getElementById("sound-wave");
-      const customLip = document.getElementById("custom-lip-overlay");
-      if (wave) wave.classList.toggle("active", active);
-      if (customLip) customLip.classList.toggle("active", active);
-    }
-
-    function tutorSpeak(text, mood = "speaking", voiceKey = null, onDone = null) {
-      lastSpoken = { text, voiceKey };
-      document.getElementById("tutor-dialogue").textContent = `"${text}"`;
-      setMood(mood);
-      stopAllAudio();
-
-      const sourceTag = document.getElementById("voice-source-tag");
-
-      if (state.isMuted) {
-        if (sourceTag) sourceTag.textContent = "🔇 Muted";
-        setTimeout(() => { if (onDone) onDone(); }, 1800);
-        return;
-      }
-
-      if (state.useMyVoice && voiceKey && voiceCache[voiceKey]) {
-        if (sourceTag) sourceTag.textContent = "🎙️ Playing Tanveer Sir Voice";
-        const url = URL.createObjectURL(voiceCache[voiceKey]);
-        const audio = new Audio(url);
-        activeAudioEl = audio;
-        setSpeakingVisuals(true);
-        audio.onended = () => {
-          setSpeakingVisuals(false);
-          URL.revokeObjectURL(url);
-          if (mood === "speaking") setMood("idle");
-          if (onDone) onDone();
+    },
+    {
+      id: 6, tier: 'Algebra 1', title: '6. Variables (x)',
+      desc: 'Box ki jagah x rakhkar one-step equations solve karna.',
+      scenes: [
+        { visual: 'x + 5 = 12  ⇒  x = 7', caption: 'x ek unknown number ka naam hai.' },
+        { visual: '3x = 15  ⇒  x = 5', caption: 'Dono taraf 3 se divide karo.' },
+        { visual: 'Equal Rule', caption: 'Dono taraf same operation karo.' }
+      ],
+      examples: [
+        { q: '4x = 24', steps: ['x = 24 ÷ 4 = 6.'] },
+        { q: 'x + 9 = 17', steps: ['x = 17 - 9 = 8.'] }
+      ],
+      generateQuestion() {
+        const a = rand(2, 7), x = rand(2, 10), c = a * x;
+        return {
+          q: `${a}x = ${c},  x = ?`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 3),
+          hint: `${c} ko ${a} se divide karo.`,
+          explain: `x = ${c} ÷ ${a} = ${x}.`
         };
-        audio.onerror = () => {
-          setSpeakingVisuals(false);
-          URL.revokeObjectURL(url);
-          if (onDone) onDone();
+      }
+    },
+    {
+      id: 7, tier: 'Algebra 1', title: '7. Two-Step Linear',
+      desc: 'Pehle + / - hatao, phir × / ÷ se x nikaalo.',
+      scenes: [
+        { visual: '2x + 3 = 11', caption: 'Step 1: 3 minus karo → 2x = 8.' },
+        { visual: '2x = 8  ⇒  x = 4', caption: 'Step 2: 2 se divide karo → x = 4.' },
+        { visual: 'Check', caption: 'Original equation mein x rakhkar check karo.' }
+      ],
+      examples: [
+        { q: '3x + 2 = 17', steps: ['3x = 15 ⇒ x = 5.'] },
+        { q: '5x - 4 = 21', steps: ['5x = 25 ⇒ x = 5.'] }
+      ],
+      generateQuestion() {
+        const a = rand(2, 6), x = rand(2, 9), b = rand(1, 9);
+        const isPlus = Math.random() > 0.4;
+        const c = isPlus ? a * x + b : a * x - b;
+        const sign = isPlus ? '+' : '-';
+        return {
+          q: `${a}x ${sign} ${b} = ${c},  x = ?`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 3),
+          hint: `Pehle ${c} ${isPlus ? '-' : '+'} ${b} karo, phir ${a} se divide karo.`,
+          explain: `${a}x = ${isPlus ? c - b : c + b} ⇒ x = ${x}.`
         };
-        audio.play().catch(() => {
-          setSpeakingVisuals(false);
-          if (onDone) onDone();
-        });
-        return;
       }
-
-      if (state.allowRobotFallback && "speechSynthesis" in window) {
-        if (sourceTag) sourceTag.textContent = "🤖 hi-IN Fallback (Record in 🎙️ Meri Voice)";
-        try {
-          window.speechSynthesis.cancel();
-          setTimeout(() => {
-            const u = new SpeechSynthesisUtterance(text);
-            if (preferredVoice) u.voice = preferredVoice;
-            u.lang = "hi-IN";
-            u.rate = 0.95;
-            u.pitch = 1.0;
-            u.onstart = () => setSpeakingVisuals(true);
-            u.onend = () => {
-              setSpeakingVisuals(false);
-              if (mood === "speaking") setMood("idle");
-              if (onDone) onDone();
-            };
-            u.onerror = () => {
-              setSpeakingVisuals(false);
-              if (onDone) onDone();
-            };
-            window.speechSynthesis.speak(u);
-          }, 50);
-        } catch (e) {
-          setSpeakingVisuals(false);
-          if (onDone) onDone();
-        }
-        return;
+    },
+    {
+      id: 8, tier: 'Algebra Pro', title: '8. Brackets & Distributive',
+      desc: 'a(x + b) = c wale bracket equations solve karna.',
+      scenes: [
+        { visual: '2(x + 3) = 14', caption: 'Dono taraf 2 se divide karo → x + 3 = 7 → x = 4.' },
+        { visual: '2x + 6 = 14', caption: 'Ya bracket kholo: 2×x + 2×3 = 14 → 2x = 8 → x = 4.' },
+        { visual: 'a(x + b) = ax + ab', caption: 'Bahar ka number andar ke har term se multiply hota hai.' }
+      ],
+      examples: [
+        { q: '3(x + 2) = 21', steps: ['21 ÷ 3 = 7, to x + 2 = 7.', 'x = 7 - 2 = 5.'] },
+        { q: '4(x - 1) = 20', steps: ['20 ÷ 4 = 5, to x - 1 = 5.', 'x = 5 + 1 = 6.'] }
+      ],
+      generateQuestion() {
+        const a = rand(2, 6), x = rand(2, 9), b = rand(1, 6);
+        const isPlus = Math.random() > 0.5;
+        const inner = isPlus ? x + b : x - b;
+        if (inner <= 0) return this.generateQuestion();
+        const c = a * inner;
+        const sign = isPlus ? '+' : '-';
+        return {
+          q: `${a}(x ${sign} ${b}) = ${c},  x = ?`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 3),
+          hint: `Pehle ${c} ÷ ${a} = ${inner} karo, phir x nikaalo.`,
+          explain: `x ${sign} ${b} = ${inner} ⇒ x = ${x}.`
+        };
       }
-
-      if (sourceTag) sourceTag.textContent = "No recording • Tap 🎙️ Meri Voice";
-      setSpeakingVisuals(true);
-      setTimeout(() => {
-        setSpeakingVisuals(false);
-        if (mood === "speaking") setMood("idle");
-        if (onDone) onDone();
-      }, 2000);
-    }
-
-    function replayLastSpeech() {
-      if (lastSpoken.text) tutorSpeak(lastSpoken.text, "speaking", lastSpoken.voiceKey);
-    }
-    function replayQuestionAudio() {
-      if (state.currentQ) tutorSpeak(state.currentQ.spoken, "speaking", null);
-    }
-    function toggleMute() {
-      state.isMuted = !state.isMuted;
-      document.getElementById("voice-test-btn").textContent = state.isMuted ? "🔇 OFF" : "🔊 ON";
-      if (state.isMuted) {
-        stopAllAudio();
-      } else {
-        tutorSpeak("Aawaz bilkul ready hai beta!", "speaking", "welcome");
+    },
+    {
+      id: 9, tier: 'Algebra Pro', title: '9. Variables Both Sides',
+      desc: 'Jab x equal sign ke dono taraf ho: ax + b = cx + d.',
+      scenes: [
+        { visual: '5x + 2 = 2x + 11', caption: 'Saare x left side lao: 5x - 2x = 3x.' },
+        { visual: '3x = 11 - 2 = 9', caption: 'Saare numbers right side le jao.' },
+        { visual: 'x = 9 ÷ 3 = 3', caption: 'Ab divide karke x nikaalo!' }
+      ],
+      examples: [
+        { q: '6x + 1 = 4x + 9', steps: ['2x = 8 ⇒ x = 4.'] },
+        { q: '7x - 3 = 2x + 12', steps: ['5x = 15 ⇒ x = 3.'] }
+      ],
+      generateQuestion() {
+        const c = rand(1, 4), diff = rand(2, 4), a = c + diff;
+        const x = rand(2, 8), b = rand(1, 8);
+        const d = a * x + b - c * x;
+        return {
+          q: `${a}x + ${b} = ${c}x + ${d},  x = ?`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 3),
+          hint: `${a}x - ${c}x = ${d} - ${b} solve karo.`,
+          explain: `${diff}x = ${d - b} ⇒ x = ${x}.`
+        };
       }
-      saveState();
-    }
-
-    // =====================================================
-    // 6. ANIMATED VIDEO CONCEPT CLIP PLAYER
-    // =====================================================
-    let videoPlaying = false;
-    let videoSceneIdx = 0;
-    let videoRaf = null;
-    let videoStartMs = 0;
-
-    function renderVideoFrame(now) {
-      const canvas = document.getElementById("concept-video-canvas");
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0) return;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
+    },
+    {
+      id: 10, tier: 'Algebra Pro', title: '10. Exponents & Powers',
+      desc: 'Squares, cubes aur power rules samajhna.',
+      scenes: [
+        { visual: 'x² = x × x', caption: 'Power 2 ka matlab number ko khud se 2 baar multiply karna.' },
+        { visual: '2³ = 2 × 2 × 2 = 8', caption: 'Power 3 mein number ko 3 baar multiply karte hain.' },
+        { visual: 'x² = 25 ⇒ x = 5', caption: 'Positive square root ulta step hota hai.' }
+      ],
+      examples: [
+        { q: '3² + 2³ = ?', steps: ['9 + 8 = 17.'] },
+        { q: 'x² = 49 (x > 0)', steps: ['7 × 7 = 49 ⇒ x = 7.'] }
+      ],
+      generateQuestion() {
+        const x = rand(2, 12), sq = x * x;
+        return {
+          q: `Agar x² = ${sq} (x > 0), to x = ?`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 3),
+          hint: `Kaunse number ko khud se multiply karne par ${sq} aata hai?`,
+          explain: `${x} × ${x} = ${sq}, isliye x = ${x}.`
+        };
       }
-      const ctx = canvas.getContext("2d");
-      ctx.save();
-      ctx.scale(dpr, dpr);
-
-      const ch = getChapter();
-      const scene = ch.scenes[videoSceneIdx] || ch.scenes[0];
-      const elapsed = (now - videoStartMs) / 1000;
-
-      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, "#134e4a");
-      grad.addColorStop(1, "#0f172a");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, rect.width, rect.height);
-
-      scene.draw(ctx, rect.width, rect.height, elapsed);
-      ctx.restore();
-
-      if (videoPlaying) videoRaf = requestAnimationFrame(renderVideoFrame);
-    }
-
-    function playConceptVideo() {
-      const ch = getChapter();
-      videoPlaying = true;
-      videoSceneIdx = 0;
-      document.getElementById("video-play-btn").textContent = "⏸ Playing...";
-      document.getElementById("video-title").textContent = ch.videoTitle;
-      playVideoScene(0);
-    }
-
-    function playVideoScene(idx) {
-      const ch = getChapter();
-      if (!videoPlaying || idx >= ch.scenes.length) {
-        videoPlaying = false;
-        document.getElementById("video-play-btn").textContent = "▶ Play Clip";
-        document.getElementById("video-progress-bar").style.width = "100%";
-        return;
+    },
+    {
+      id: 11, tier: 'Ultimate Pro', title: '11. Simultaneous Basics',
+      desc: 'Do equations (x + y aur x - y) ek saath solve karna.',
+      scenes: [
+        { visual: 'x + y = 10,  x - y = 4', caption: 'Dono equations ko jod do: y cancel ho jayega!' },
+        { visual: '2x = 14  ⇒  x = 7', caption: '2x = 14 se x = 7 milta hai.' },
+        { visual: 'y = 10 - 7 = 3', caption: 'Ab x ki value rakhkar y nikaalo.' }
+      ],
+      examples: [
+        { q: 'x + y = 12, x - y = 2 ⇒ x = ?', steps: ['2x = 14 ⇒ x = 7.'] },
+        { q: 'x + y = 16, x - y = 6 ⇒ x = ?', steps: ['2x = 22 ⇒ x = 11.'] }
+      ],
+      generateQuestion() {
+        const y = rand(1, 7), x = y + rand(2, 8);
+        const sum = x + y, diff = x - y;
+        return {
+          q: `x + y = ${sum} aur x - y = ${diff},  x = ?`,
+          answer: x, expectedAnswer: x, options: makeNumericOptions(x, 3),
+          hint: `Dono equations ko jodo: 2x = ${sum} + ${diff}.`,
+          explain: `2x = ${sum + diff} ⇒ x = ${x} (y = ${y}).`
+        };
       }
-      videoSceneIdx = idx;
-      videoStartMs = performance.now();
-      const scene = ch.scenes[idx];
-      document.getElementById("video-step-label").textContent = `Scene ${idx + 1}/${ch.scenes.length}`;
-      document.getElementById("video-caption").textContent = scene.caption;
-      document.getElementById("video-progress-bar").style.width = `${Math.round(((idx + 1) / ch.scenes.length) * 100)}%`;
-
-      if (videoRaf) cancelAnimationFrame(videoRaf);
-      videoRaf = requestAnimationFrame(renderVideoFrame);
-
-      const vKey = idx === 0 ? ch.voiceKey : null;
-      tutorSpeak(scene.caption, "speaking", vKey, () => {
-        if (videoPlaying) setTimeout(() => playVideoScene(idx + 1), 650);
-      });
-    }
-
-    function toggleVideoPlay() {
-      if (videoPlaying) {
-        videoPlaying = false;
-        stopAllAudio();
-        document.getElementById("video-play-btn").textContent = "▶ Resume";
-      } else {
-        playConceptVideo();
+    },
+    {
+      id: 12, tier: 'Boss Level', title: '12. Quadratic Factoring',
+      desc: 'x² + bx + c = 0 se positive root nikaalna.',
+      scenes: [
+        { visual: '(x - r₁)(x - r₂) = 0', caption: 'Factor form mein har bracket ko 0 rakhkar x milta hai.' },
+        { visual: 'x² - 5x + 6 = 0', caption: 'Product 6 aur sum 5: 2 aur 3.' },
+        { visual: '(x - 2)(x - 3) = 0 ⇒ x = 3', caption: 'Yahan bada positive root 3 hai!' }
+      ],
+      examples: [
+        { q: 'x² - 7x + 12 = 0 (bada root)', steps: ['3 aur 4 ⇒ bada root = 4.'] },
+        { q: 'x² - 9x + 20 = 0 (bada root)', steps: ['4 aur 5 ⇒ bada root = 5.'] }
+      ],
+      generateQuestion() {
+        const r1 = rand(1, 6), r2 = rand(r1 + 1, 9);
+        const b = r1 + r2, c = r1 * r2;
+        return {
+          q: `x² - ${b}x + ${c} = 0  (bada root x = ?)`,
+          answer: r2, expectedAnswer: r2, options: makeNumericOptions(r2, 3),
+          hint: `Do numbers dhoondho jinka multiply ${c} aur sum ${b} ho.`,
+          explain: `(x - ${r1})(x - ${r2}) = 0 ⇒ bada root = ${r2}.`
+        };
       }
     }
+  ];
 
-    function replayVideo() {
-      stopAllAudio();
-      playConceptVideo();
-    }
-
-    function drawCountScene(ctx, w, h, t, count) {
-      ctx.textAlign = "center";
-      ctx.font = `bold ${Math.round(w * 0.08)}px sans-serif`;
-      ctx.fillText("⭐".repeat(Math.min(count, 7)), w * 0.5, h * 0.46);
-      ctx.fillStyle = "#fde047";
-      ctx.font = `bold ${Math.round(w * 0.08)}px Fredoka, sans-serif`;
-      ctx.fillText(`Total = ${count}`, w * 0.5, h * 0.72);
-    }
-
-    function drawAddScene(ctx, w, h, t, step) {
-      ctx.textAlign = "center";
-      ctx.font = `bold ${Math.round(w * 0.08)}px sans-serif`;
-      if (step === 1) {
-        ctx.fillText("🍎 🍎", w * 0.35, h * 0.5);
-        ctx.fillStyle = "#fde047";
-        ctx.font = `bold ${Math.round(w * 0.06)}px Fredoka, sans-serif`;
-        ctx.fillText("2 Apples", w * 0.35, h * 0.68);
-      } else if (step === 2) {
-        ctx.fillText("🍎 🍎", w * 0.3, h * 0.5);
-        ctx.fillStyle = "#fde047";
-        ctx.fillText("+", w * 0.5, h * 0.5);
-        ctx.fillText("🍎 🍎 🍎", w * 0.72, h * 0.5);
-      } else {
-        ctx.fillText("🍎 🍎 🍎 🍎 🍎", w * 0.5, h * 0.45);
-        ctx.fillStyle = "#34d399";
-        ctx.font = `bold ${Math.round(w * 0.09)}px Fredoka, sans-serif`;
-        ctx.fillText("2 + 3 = 5", w * 0.5, h * 0.74);
-      }
-    }
-
-    function drawSubScene(ctx, w, h, t, step) {
-      ctx.textAlign = "center";
-      ctx.font = `bold ${Math.round(w * 0.07)}px sans-serif`;
-      if (step === 1) {
-        ctx.fillText("🍊 🍊 🍊 🍊 🍊 🍊 🍊", w * 0.5, h * 0.48);
-        ctx.fillStyle = "#fde047";
-        ctx.font = `bold ${Math.round(w * 0.055)}px Fredoka, sans-serif`;
-        ctx.fillText("Total: 7 Oranges", w * 0.5, h * 0.68);
-      } else if (step === 2) {
-        ctx.fillText("🍊 🍊 🍊 🍊 🍊", w * 0.4, h * 0.48);
-        ctx.globalAlpha = Math.max(0.18, 1 - t * 0.45);
-        ctx.fillText("🍊 🍊", w * 0.78, h * 0.48);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = "#fb7185";
-        ctx.font = `bold ${Math.round(w * 0.055)}px Fredoka, sans-serif`;
-        ctx.fillText("- 2 Kha Liye!", w * 0.78, h * 0.68);
-      } else {
-        ctx.fillText("🍊 🍊 🍊 🍊 🍊", w * 0.5, h * 0.45);
-        ctx.fillStyle = "#34d399";
-        ctx.font = `bold ${Math.round(w * 0.09)}px Fredoka, sans-serif`;
-        ctx.fillText("7 - 2 = 5", w * 0.5, h * 0.74);
-      }
-    }
-
-    function drawMulScene(ctx, w, h, t, step) {
-      ctx.textAlign = "center";
-      ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 3;
-      const bw = w * 0.22, bh = h * 0.34, y = h * 0.26;
-      [0.2, 0.5, 0.8].forEach(cx => {
-        ctx.strokeRect(w * cx - bw / 2, y, bw, bh);
-        ctx.font = `bold ${Math.round(w * 0.06)}px sans-serif`;
-        ctx.fillText("⭐ ⭐", w * cx, y + bh * 0.62);
-      });
-      ctx.fillStyle = "#34d399";
-      ctx.font = `bold ${Math.round(w * 0.075)}px Fredoka, sans-serif`;
-      ctx.fillText(step === 3 ? "3 × 2 = 6" : "2 + 2 + 2", w * 0.5, h * 0.78);
-    }
-
-    function drawMysteryScene(ctx, w, h, t, step) {
-      ctx.textAlign = "center";
-      const glow = 0.65 + 0.35 * Math.sin(t * 4);
-      ctx.fillStyle = `rgba(251, 191, 36, ${glow})`;
-      ctx.fillRect(w * 0.18, h * 0.3, w * 0.14, w * 0.14);
-      ctx.fillStyle = "#0f172a";
-      ctx.font = `bold ${Math.round(w * 0.07)}px Fredoka, sans-serif`;
-      ctx.fillText(step === 3 ? "5" : "□", w * 0.25, h * 0.46);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText("+  3  =  8", w * 0.58, h * 0.46);
-      if (step === 3) {
-        ctx.fillStyle = "#34d399";
-        ctx.font = `bold ${Math.round(w * 0.065)}px Fredoka, sans-serif`;
-        ctx.fillText("8 - 3 = 5  🎉", w * 0.5, h * 0.74);
-      }
-    }
-
-    function drawBalanceScene(ctx, w, h, t, step, leftTxt, rightTxt) {
-      ctx.textAlign = "center";
-      const tilt = step === 1 ? Math.sin(t * 2) * 0.035 : 0;
-      ctx.save();
-      ctx.translate(w * 0.5, h * 0.56);
-      ctx.rotate(tilt);
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(-w * 0.32, 0);
-      ctx.lineTo(w * 0.32, 0);
-      ctx.stroke();
-
-      ctx.fillStyle = "#0ea5e9";
-      ctx.fillRect(-w * 0.34, -h * 0.22, w * 0.24, h * 0.18);
-      ctx.fillStyle = "#fff";
-      ctx.font = `bold ${Math.round(w * 0.055)}px Fredoka, sans-serif`;
-      ctx.fillText(leftTxt, -w * 0.22, -h * 0.1);
-
-      ctx.fillStyle = "#10b981";
-      ctx.fillRect(w * 0.1, -h * 0.22, w * 0.24, h * 0.18);
-      ctx.fillStyle = "#fff";
-      ctx.fillText(rightTxt, w * 0.22, -h * 0.1);
-      ctx.restore();
-
-      ctx.fillStyle = "#fde047";
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5, h * 0.56);
-      ctx.lineTo(w * 0.45, h * 0.73);
-      ctx.lineTo(w * 0.55, h * 0.73);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    // =====================================================
-    // 7. MODE SWITCHING, EXAMPLES & QUIZ ENGINE
-    // =====================================================
-    function switchMode(mode) {
-      videoPlaying = false;
-      if (videoRaf) cancelAnimationFrame(videoRaf);
-      state.mode = mode;
-
-      ["video", "examples", "quiz"].forEach(m => {
-        const view = document.getElementById(`view-${m}`);
-        const tab = document.getElementById(`tab-${m}`);
-        if (m === mode) {
-          view.classList.remove("hidden");
-          if (m === "quiz") view.classList.add("flex");
-          tab.className = "flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-teal-700 shadow-sm";
-        } else {
-          view.classList.add("hidden");
-          if (m === "quiz") view.classList.remove("flex");
-          tab.className = "flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900";
-        }
-      });
-
-      updateHeaderUI();
-
-      if (mode === "video") {
-        const ch = getChapter();
-        document.getElementById("video-title").textContent = ch.videoTitle;
-        document.getElementById("video-caption").textContent = ch.scenes[0].caption;
-        document.getElementById("video-progress-bar").style.width = "0%";
-        videoSceneIdx = 0;
-        videoStartMs = performance.now();
-        requestAnimationFrame(renderVideoFrame);
-      } else if (mode === "examples") {
-        renderExamples();
-      } else if (mode === "quiz") {
-        generateQuestion(true);
-      }
-      saveState();
-    }
-
-    function renderExamples() {
-      const ch = getChapter();
-      const examples = ch.getExamples();
-      document.getElementById("examples-heading").textContent = `${ch.grade}: 2 Worked Examples`;
-      document.getElementById("examples-container").innerHTML = examples.map(ex => `
-        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-          <h3 class="font-display font-bold text-indigo-900 text-base sm:text-lg">${ex.title}</h3>
-          <div class="my-2 p-2.5 rounded-xl bg-white border border-indigo-100 font-display font-bold text-lg sm:text-xl text-center text-slate-800">${ex.visual}</div>
-          <ul class="space-y-1 text-xs sm:text-sm text-slate-700 font-medium">
-            ${ex.steps.map(s => `<li>• ${s}</li>`).join("")}
-          </ul>
-        </div>
-      `).join("");
-      speakCurrentExamples();
-    }
-
-    function speakCurrentExamples() {
-      const ch = getChapter();
-      const examples = ch.getExamples();
-      const exText = examples.map(e => `${e.title}. ${e.steps.join(". ")}`).join(" Aur ab doosra example: ");
-      tutorSpeak(`Chalo do aasan examples dekhte hain! ${exText}`, "speaking", ch.voiceKey);
-    }
-
-    function generateQuestion(autoSpeak = true) {
-      const ch = getChapter();
+  function runMathSelfTest() {
+    CHAPTERS.forEach(ch => {
       const q = ch.generateQuestion();
-      state.currentQ = q;
-      state.qStartTime = Date.now();
+      assertMath(q.answer, q.expectedAnswer, `chapter ${ch.id} sample`);
+    });
+  }
 
-      document.getElementById("topic-tag").textContent = `📚 ${ch.grade}: ${ch.topic}`;
-      document.getElementById("question-counter").textContent = `Sawal #${state.totalSolved + 1}`;
-      document.getElementById("visual-board").innerHTML = q.visualHTML;
-      document.getElementById("question-prompt").textContent = q.prompt;
-      document.getElementById("math-expression").textContent = q.expression;
-      document.getElementById("hint-box").classList.add("hidden");
-      document.getElementById("feedback-banner").classList.add("hidden");
-      document.getElementById("custom-answer-input").value = "";
+  function renderChapters() {
+    const el = document.getElementById('chapterList');
+    el.innerHTML = CHAPTERS.map((ch, idx) => `
+      <button class="ch-btn ${idx === currentChapter ? 'active' : ''}" onclick="selectChapter(${idx})">
+        <span>${ch.title}</span>
+        <span class="ch-tier">${ch.tier}</span>
+      </button>
+    `).join('');
+  }
 
-      renderMCQ(q.answer);
-      if (autoSpeak) tutorSpeak(q.spoken, "speaking", null);
-    }
+  function updateStats() {
+    document.getElementById('xpVal').textContent = xp;
+    document.getElementById('streakVal').textContent = streak;
+    document.getElementById('modeBadge').textContent = streak >= 3 ? '⚡ Fast-Track' : 'Normal';
+    localStorage.setItem('ts_xp', xp);
+    localStorage.setItem('ts_streak', streak);
+  }
 
-    function renderMCQ(ans) {
-      const opts = new Set([ans]);
-      let guard = 0;
-      while (opts.size < 4 && guard < 40) {
-        guard++;
-        const delta = randInt(-3, 3);
-        const candidate = ans + delta;
-        if (candidate >= 0 && candidate !== ans) opts.add(candidate);
-      }
-      const arr = Array.from(opts).sort(() => Math.random() - 0.5);
-      document.getElementById("mcq-container").innerHTML = arr.map(v => `
-        <button onclick="checkAnswer(${v}, this)" class="py-3.5 rounded-2xl bg-gradient-to-b from-white to-teal-50 hover:from-teal-100 hover:to-teal-200 border-2 border-teal-300 font-display font-bold text-2xl sm:text-3xl text-slate-800 shadow-sm active:scale-95 transition">
-          ${v}
-        </button>
-      `).join("");
-    }
+  function speak(text, audioFile) {
+    document.getElementById('teacherMsg').textContent = text;
+    if (!voiceEnabled) return;
+    const ring = document.getElementById('avatarRing');
+    ring.classList.add('speaking');
+    const stopRing = () => ring.classList.remove('speaking');
 
-    function checkAnswer(val, btn = null) {
-      if (!state.currentQ) return;
-      const correct = state.currentQ.answer;
-      const sec = (Date.now() - state.qStartTime) / 1000;
-      const fb = document.getElementById("feedback-banner");
-      fb.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-rose-100", "text-rose-900");
-
-      if (Number(val) === Number(correct)) {
-        state.totalSolved++;
-        state.streak++;
-        state.levelProgress++;
-        const isFast = sec <= (state.chapterId <= 3 ? 10 : 15);
-        state.fastStreak = isFast ? state.fastStreak + 1 : 0;
-        state.xp += isFast ? 20 : 10;
-        if (btn) btn.classList.add("bg-emerald-500", "text-white", "border-emerald-600");
-        triggerConfetti();
-
-        const ch = getChapter();
-        const shouldPromote = (state.fastStreak >= 3 || state.levelProgress >= ch.targetToAdvance) && state.chapterId < CHAPTERS.length;
-
-        if (shouldPromote) {
-          state.chapterId++;
-          state.levelProgress = 0;
-          state.fastStreak = 0;
-          const next = getChapter();
-          fb.classList.add("bg-emerald-100", "text-emerald-900");
-          fb.textContent = `🎉 Fast-Track Level Up! Opening ${next.grade}: ${next.title}...`;
-          tutorSpeak(`Shabash champion! Ab ${next.grade} ka video concept dekhte hain!`, "celebrating", "fast_track");
-          saveState();
-          updateHeaderUI();
-          setTimeout(() => {
-            switchMode("video");
-            playConceptVideo();
-          }, 2600);
-        } else {
-          const praiseKey = Math.random() > 0.5 ? "correct_1" : "correct_2";
-          fb.classList.add("bg-emerald-100", "text-emerald-900");
-          fb.textContent = isFast ? `⚡ Fast-Track Bonus! +20 XP • Sahi Jawab (${correct})` : `✅ Bilkul Sahi! +10 XP`;
-          tutorSpeak(`Wah mere superstar! Bilkul sahi jawab hai ${correct}!`, "celebrating", praiseKey);
-          saveState();
-          updateHeaderUI();
-          setTimeout(() => generateQuestion(true), 2200);
-        }
-      } else {
-        state.streak = 0;
-        state.fastStreak = 0;
-        if (btn) btn.classList.add("bg-rose-100", "border-rose-400", "text-rose-800");
-        fb.classList.add("bg-rose-100", "text-rose-900");
-        fb.textContent = `Oops! ${val} sahi nahi hai. Sahi jawab ${correct} hai — neeche steps dekho!`;
-        tutorSpeak(`Koi baat nahi beta! Sahi jawab ${correct} hai. Steps dekho aur agla try karo!`, "thinking", "wrong_1");
-        showStepHint(false);
-        saveState();
-        updateHeaderUI();
-      }
-    }
-
-    function showStepHint(speak = true) {
-      if (state.mode !== "quiz") {
-        switchMode("quiz");
-        return;
-      }
-      if (!state.currentQ) return;
-      const stepsHTML = (state.currentQ.steps || [state.currentQ.hint])
-        .map(s => `<div>• ${s}</div>`)
-        .join("");
-      document.getElementById("hint-content").innerHTML = stepsHTML;
-      document.getElementById("hint-box").classList.remove("hidden");
-      if (speak) tutorSpeak(state.currentQ.hint, "speaking", null);
-    }
-
-    function toggleInputMode() {
-      state.inputMode = state.inputMode === "mcq" ? "numpad" : "mcq";
-      document.getElementById("mcq-container").classList.toggle("hidden", state.inputMode === "numpad");
-      document.getElementById("numpad-container").classList.toggle("hidden", state.inputMode !== "numpad");
-      document.getElementById("input-mode-btn").textContent = state.inputMode === "numpad" ? "🔘 Choice Buttons" : "⌨️ Keypad Mode";
-    }
-    function appendNum(d) {
-      const inp = document.getElementById("custom-answer-input");
-      if (inp.value.length < 6) inp.value += d;
-    }
-    function clearNum() { document.getElementById("custom-answer-input").value = ""; }
-    function submitCustomAnswer() {
-      const v = document.getElementById("custom-answer-input").value.trim();
-      if (v !== "" && !isNaN(Number(v))) checkAnswer(Number(v));
-    }
-
-    function updateHeaderUI() {
-      const ch = getChapter();
-      document.getElementById("xp-display").textContent = `${state.xp} XP`;
-      document.getElementById("streak-display").textContent = state.streak;
-      document.getElementById("level-badge").textContent = `Ch ${ch.id} • ${ch.grade}`;
-      document.getElementById("level-title").textContent = ch.title;
-      document.getElementById("level-progress-text").textContent = `${state.levelProgress} / ${ch.targetToAdvance}`;
-      document.getElementById("level-progress-bar").style.width = `${Math.min(100, Math.round((state.levelProgress / ch.targetToAdvance) * 100))}%`;
-    }
-
-    // =====================================================
-    // 8. MODALS, DOWNLOAD & CONFETTI
-    // =====================================================
-    function openModal(id) {
-      if (id === "voice-studio-modal") {
-        hideMicError();
-        renderVoiceStudio();
-      } else if (id === "roadmap-modal") {
-        document.getElementById("roadmap-list").innerHTML = CHAPTERS.map(ch => `
-          <div onclick="jumpToChapter(${ch.id})" class="cursor-pointer p-3.5 rounded-2xl border-2 transition flex items-center justify-between gap-2 ${
-            ch.id === state.chapterId ? "border-teal-500 bg-teal-50" : "border-slate-200 hover:border-amber-300 bg-white"
-          }">
-            <div>
-              <div class="text-xs font-bold text-teal-700 uppercase">${ch.grade}</div>
-              <div class="font-display font-bold text-slate-900">${ch.id}. ${ch.title}</div>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-800 text-xs font-bold">🎬 Video + Quiz</span>
-          </div>
-        `).join("");
-      }
-      document.getElementById(id).classList.remove("hidden");
-    }
-    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-
-    function jumpToChapter(id) {
-      state.chapterId = id;
-      state.levelProgress = 0;
-      state.fastStreak = 0;
-      saveState();
-      closeModal("roadmap-modal");
-      switchMode("video");
-      playConceptVideo();
-    }
-
-    function downloadAppHTML() {
-      const content = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([content], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function triggerConfetti() {
-      const c = document.getElementById("confetti-canvas");
-      const ctx = c.getContext("2d");
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-      const colors = ["#0f766e", "#f59e0b", "#10b981", "#3b82f6", "#f43f5e"];
-      const parts = Array.from({ length: 55 }, () => ({
-        x: Math.random() * c.width,
-        y: -10 - Math.random() * 80,
-        r: Math.random() * 5 + 4,
-        d: Math.random() * 4 + 2,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-      let f = 0;
-      function draw() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        parts.forEach(p => {
-          ctx.beginPath(); ctx.fillStyle = p.color;
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-          p.y += p.d;
-        });
-        if (++f < 75) requestAnimationFrame(draw);
-        else ctx.clearRect(0, 0, c.width, c.height);
-      }
-      draw();
-    }
-
-    function updateNet() {
-      document.getElementById("network-text").textContent = navigator.onLine ? "Online + Offline" : "Offline Active";
-    }
-    window.addEventListener("online", updateNet);
-    window.addEventListener("offline", updateNet);
-
-    window.onload = function () {
-      runMathSelfTest();
-      loadState();
-      applyCustomAvatar();
-      initVoiceDB();
-      updateNet();
-      updateHeaderUI();
-      if (state.isMuted) document.getElementById("voice-test-btn").textContent = "🔇 OFF";
+    const fallbackTTS = () => {
+      if (!('speechSynthesis' in window)) { stopRing(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'hi-IN';
+      u.rate = 0.96;
+      u.onend = stopRing;
+      u.onerror = stopRing;
+      window.speechSynthesis.speak(u);
     };
-  </script>
+
+    if (audioFile) {
+      const a = new Audio(`audio/${audioFile}`);
+      a.onended = stopRing;
+      a.onerror = fallbackTTS;
+      a.play().catch(fallbackTTS);
+    } else {
+      fallbackTTS();
+    }
+  }
+
+  function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+    document.getElementById('voiceBtn').textContent = voiceEnabled ? '🔊 Voice ON' : '🔇 Voice OFF';
+    if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function selectChapter(idx) {
+    currentChapter = idx;
+    currentScene = 0;
+    const ch = CHAPTERS[idx];
+    document.getElementById('chTitle').textContent = ch.title;
+    document.getElementById('chDesc').textContent = ch.desc;
+    renderChapters();
+    renderScene();
+    renderExamples();
+    loadQuestion();
+    switchTab('video');
+    speak(`${ch.title}: ${ch.desc}`, `ch${ch.id}.mp3`);
+  }
+
+  function switchTab(tab) {
+    ['video', 'examples', 'quiz'].forEach(t => {
+      document.getElementById('panel' + t[0].toUpperCase() + t.slice(1)).style.display = t === tab ? 'block' : 'none';
+      document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+    });
+  }
+
+  function renderScene() {
+    const ch = CHAPTERS[currentChapter];
+    const s = ch.scenes[currentScene];
+    document.getElementById('vidSlideNum').textContent = `Scene ${currentScene + 1} / ${ch.scenes.length}`;
+    document.getElementById('vidVisual').textContent = s.visual;
+    document.getElementById('vidCaption').textContent = s.caption;
+    document.getElementById('vidProgress').style.width = `${((currentScene + 1) / ch.scenes.length) * 100}%`;
+  }
+
+  function nextScene() {
+    const ch = CHAPTERS[currentChapter];
+    if (currentScene < ch.scenes.length - 1) {
+      currentScene++;
+      renderScene();
+      speak(ch.scenes[currentScene].caption);
+    } else {
+      switchTab('examples');
+    }
+  }
+  function prevScene() {
+    if (currentScene > 0) {
+      currentScene--;
+      renderScene();
+    }
+  }
+  function speakChapterIntro() {
+    const ch = CHAPTERS[currentChapter];
+    speak(`${ch.title}. ${ch.scenes[currentScene].caption}`, `ch${ch.id}.mp3`);
+  }
+
+  function renderExamples() {
+    const ch = CHAPTERS[currentChapter];
+    document.getElementById('examplesContainer').innerHTML = ch.examples.map((ex, i) => `
+      <div class="example-card">
+        <div class="example-q">Example ${i + 1}: ${ex.q}</div>
+        ${ex.steps.map(st => `<div class="example-step">${st}</div>`).join('')}
+      </div>
+    `).join('');
+  }
+
+  function loadQuestion() {
+    answered = false;
+    const ch = CHAPTERS[currentChapter];
+    currentQ = ch.generateQuestion();
+    document.getElementById('quizQuestion').textContent = currentQ.q;
+    document.getElementById('quizFeedback').innerHTML = '';
+    document.getElementById('nextQBtn').style.display = 'none';
+    document.getElementById('quizOptions').innerHTML = currentQ.options.map(opt => `
+      <button class="opt-btn" onclick="checkAnswer(${opt}, this)">${opt}</button>
+    `).join('');
+  }
+
+  function speakCurrentQuestion() {
+    if (currentQ) speak(currentQ.q);
+  }
+
+  function showHint() {
+    if (!currentQ) return;
+    document.getElementById('quizFeedback').innerHTML = `<div class="feedback">💡 <b>Hint:</b> ${currentQ.hint}</div>`;
+    speak(currentQ.hint);
+  }
+
+  function checkAnswer(val, btn) {
+    if (answered) return;
+    answered = true;
+    const btns = document.querySelectorAll('.opt-btn');
+    btns.forEach(b => {
+      if (Number(b.textContent) === currentQ.answer) b.classList.add('correct');
+    });
+    if (val === currentQ.answer) {
+      streak++;
+      xp += streak >= 3 ? 20 : 10;
+      const praise = streak >= 3 ? 'Zabardast speed! Fast-Track bonus!' : 'Wah! Bilkul sahi jawab!';
+      document.getElementById('quizFeedback').innerHTML = `<div class="feedback good">✅ <b>${praise}</b> ${currentQ.explain}</div>`;
+      speak(praise, streak >= 3 ? 'fasttrack.mp3' : (Math.random() > 0.5 ? 'correct1.mp3' : 'correct2.mp3'));
+    } else {
+      btn.classList.add('wrong');
+      streak = 0;
+      document.getElementById('quizFeedback').innerHTML = `<div class="feedback bad">❌ <b>Koi baat nahi!</b> Sahi jawab: <b>${currentQ.answer}</b>. ${currentQ.explain}</div>`;
+      speak(`Koi baat nahi beta, sahi jawab hai ${currentQ.answer}.`, 'wrong.mp3');
+    }
+    updateStats();
+    document.getElementById('nextQBtn').style.display = 'inline-block';
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function downloadSelf() {
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  runMathSelfTest();
+  updateStats();
+  selectChapter(0);
+</script>
 </body>
 </html>
